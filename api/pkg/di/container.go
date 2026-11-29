@@ -8,8 +8,10 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"net/netip"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/clerk/clerk-sdk-go/v2/jwks"
@@ -126,7 +128,7 @@ func (container *Container) App() (app *fiber.App) {
 
 	app = fiber.New()
 
-	registerIPv6(app)
+	container.registerIPv6(app)
 	app.Use(otelfiber.Middleware())
 
 	ctxLogger := logger(2).WithCodeNamespace(fmt.Sprintf("%T", container))
@@ -365,6 +367,33 @@ func (container *Container) RegisterProjectEndpointRoutes() {
 func (container *Container) RegisterProjectEndpointRequestRoutes() {
 	container.logger.Debug(fmt.Sprintf("registering %T routes", &handlers.ProjectEndpointRequestHandler{}))
 	container.ProjectEndpointRequestHandler().RegisterRoutes(container.App(), container.ClerkBearerAuthMiddlewares())
+}
+
+func (container *Container) registerIPv6(app *fiber.App) {
+	value := os.Getenv("IPV6_PROBE_ENABLED")
+	if value == "" {
+		return
+	}
+	on, err := strconv.ParseBool(value)
+	if err != nil {
+		panic("invalid IPV6_PROBE_ENABLED")
+	}
+	if !on {
+		return
+	}
+	host, secret := os.Getenv("APP_HOSTNAME"), os.Getenv("TURNSTILE_SECRET_KEY")
+	if host == "" || strings.TrimSpace(secret) == "" {
+		panic("IPv6 probe requires APP_HOSTNAME and TURNSTILE_SECRET_KEY")
+	}
+	var prefixes []netip.Prefix
+	for _, s := range strings.Split(os.Getenv("IPV6_BLOCKED_CIDRS"), ",") {
+		p, e := netip.ParsePrefix(strings.TrimSpace(s))
+		if e != nil || !p.Addr().Is6() {
+			panic("invalid IPv6 prefix in IPV6_BLOCKED_CIDRS")
+		}
+		prefixes = append(prefixes, p)
+	}
+	handlers.RegisterIPv6Route(app, host, services.NewTurnstileVerifier(secret).Verify, services.NewIPv6Probe(prefixes).Run)
 }
 
 // RegisterEchoRoutes registers routes for the /echo
