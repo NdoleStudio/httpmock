@@ -8,10 +8,23 @@ import (
 	"net/http/httptest"
 	"net/netip"
 	"slices"
+	"syscall"
 	"testing"
 
 	"github.com/NdoleStudio/httpmock/pkg/models"
 )
+
+func TestIPv6MissingRouteHasNoHTTPStatus(t *testing.T) {
+	p := NewIPv6Probe(nil)
+	p.dial = func(context.Context, string, string) (net.Conn, error) {
+		return nil, &net.OpError{Op: "dial", Net: "tcp6", Err: syscall.ENETUNREACH}
+	}
+	timeout := 5
+	r := p.Run(context.Background(), models.IPv6Request{URL: "https://[2606:4700:4700::1111]", Method: "GET", TimeoutSeconds: &timeout})
+	if r.Status != 0 || r.Outcome != "failure" || r.Error == nil || r.Error.Message != "The tester has no IPv6 network route to this destination." {
+		t.Fatal(r)
+	}
+}
 
 func TestIPv6Probe(t *testing.T) {
 	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

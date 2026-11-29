@@ -173,12 +173,14 @@
       <article id="response" data-clarity-mask="true" hidden>
         <h2>Response</h2>
         <p id="summary"></p>
-        <nav role="tablist" aria-label="Response details">
-          <button type="button" data-panel="result-body">Body</button
-          ><button type="button" data-panel="result-headers">Headers</button>
-        </nav>
-        <section id="result-body"><pre id="preview"></pre></section>
-        <section id="result-headers" hidden><dl id="pairs"></dl></section>
+        <div id="response-details">
+          <nav role="tablist" aria-label="Response details">
+            <button type="button" data-panel="result-body">Body</button
+            ><button type="button" data-panel="result-headers">Headers</button>
+          </nav>
+          <section id="result-body"><pre id="preview"></pre></section>
+          <section id="result-headers" hidden><dl id="pairs"></dl></section>
+        </div>
       </article>
       <footer>
         <a href="https://www.cloudflare.com/privacypolicy/"

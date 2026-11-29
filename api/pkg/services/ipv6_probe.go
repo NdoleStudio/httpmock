@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/tls"
 	"encoding/base64"
+	"errors"
 	"io"
 	"net"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 	"net/netip"
 	"strings"
 	"sync/atomic"
+	"syscall"
 	"time"
 	"unicode/utf8"
 
@@ -133,6 +135,14 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	if err != nil {
 		if tlsFailed.Load() {
 			return fail("tls", "TLS negotiation or certificate verification failed.")
+		}
+		switch {
+		case errors.Is(err, syscall.ENETUNREACH):
+			return fail("connect", "The tester has no IPv6 network route to this destination.")
+		case errors.Is(err, syscall.EHOSTUNREACH):
+			return fail("connect", "The destination host was unreachable from the tester over IPv6.")
+		case errors.Is(err, syscall.ECONNREFUSED):
+			return fail("connect", "The IPv6 connection was refused on the requested port.")
 		}
 		return fail("connect", "Could not complete the HTTP connection.")
 	}

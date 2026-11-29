@@ -147,7 +147,10 @@ const send = createSender({
   success(r) {
     $("response").hidden = false;
     activate($("tab-result-body"));
-    $("notice").textContent = r.error?.message || "Response received.";
+    $("notice").textContent = r.error ? "" : "Response received.";
+    if (r.error)
+      $("request-error").textContent = `Probe failed: ${r.error.message}`;
+    $("response-details").hidden = !r.status;
     if (r.status) {
       const link = document.createElement("a");
       link.href =
@@ -155,6 +158,8 @@ const send = createSender({
         (knownStatus.has(r.status) ? `/${r.status}` : "");
       link.textContent = `HTTP ${r.status}`;
       $("summary").append(link, " · ");
+    } else {
+      $("summary").append("HTTP status: none (no response received) · ");
     }
     $("summary").append(
       [
