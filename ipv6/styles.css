@@ -26,6 +26,7 @@ h2 {
 }
 a {
   color: light-dark(#09684f, #8edfc7);
+  text-decoration: none;
 }
 p,
 footer {
