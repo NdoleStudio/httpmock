@@ -3,18 +3,33 @@ name: Build, Test & Publish
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   api:
     runs-on: ubuntu-latest
-
-    env:
-      DOCKER_BUILDKIT: 1
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - uses: actions/checkout@v7
 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Log in to the Container registry
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
         with:
           registry: ghcr.io
@@ -22,6 +37,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to Docker Hub
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
         with:
           username: ${{ secrets.DOCKER_HUB_USERNAME }}
@@ -44,15 +60,16 @@ jobs:
           calculatedSha=$(git rev-parse --short ${{ github.sha }})
           echo "COMMIT_SHORT_SHA=$calculatedSha" >> $GITHUB_ENV
 
-      - name: Build and push docker image
+      - name: Build and publish docker image
+        id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
           context: ./api
-          push: true
+          platforms: linux/amd64
+          push: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: GIT_COMMIT=${{ env.COMMIT_SHORT_SHA }}
-        if: github.event_name != 'pull_request'
 
       - name: Docker Hub Description
         uses: peter-evans/dockerhub-description@v5
@@ -61,12 +78,23 @@ jobs:
           password: ${{ secrets.DOCKER_HUB_PASSWORD }}
           repository: ndolestudio/httpmock
           readme-filepath: ./README.md
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
 
       - name: Deploy to Server
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: appleboy/ssh-action@v1.2.5
+        env:
+          HTTPMOCK_IMAGE: ndolestudio/httpmock@${{ steps.build.outputs.digest }}
         with:
           host: ${{ secrets.SSH_HOST }}
           key: ${{ secrets.SSH_KEY }}
           username: ${{ secrets.SSH_USERNAME }}
-          script: cd /app/httpmock/api && docker pull ndolestudio/httpmock:latest && docker compose up --force-recreate -d
+          envs: HTTPMOCK_IMAGE
+          script: |
+            set -eu
+            cd /app/httpmock/api
+            export HTTPMOCK_IMAGE
+            docker pull "$HTTPMOCK_IMAGE"
+            printf 'services:\n  api:\n    image: %s\n    restart: unless-stopped\n' "$HTTPMOCK_IMAGE" > docker-compose.deploy.yml
+            docker compose -f docker-compose.yml -f docker-compose.deploy.yml up --force-recreate --wait --wait-timeout 120 -d api
+            curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 3 --max-time 10 https://200.httpmock.dev/ > /dev/null

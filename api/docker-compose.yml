@@ -1,6 +1,7 @@
 services:
   api:
     image: ndolestudio/httpmock:latest
+    restart: unless-stopped
     ports:
       - "80:8000"
       - "443:8443"
