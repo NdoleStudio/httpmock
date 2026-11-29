@@ -2,6 +2,26 @@ import { siteKey, apiURL } from "./config.js";
 import { createSender } from "./send.mjs";
 
 const $ = (id) => document.getElementById(id);
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const toggle = $("theme-toggle");
+let manualTheme;
+
+function updateTheme() {
+  const theme = manualTheme ?? (systemTheme.matches ? "dark" : "light");
+  document.documentElement.dataset.theme = theme;
+  const label = `Switch to ${theme === "dark" ? "light" : "dark"} mode`;
+  toggle.setAttribute("aria-label", label);
+  toggle.title = label;
+}
+toggle.onclick = () => {
+  manualTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  updateTheme();
+};
+systemTheme.addEventListener("change", updateTheme);
+updateTheme();
+toggle.hidden = false;
+
 function activate(tab) {
   for (const button of tab.parentElement.children) {
     const active = button === tab;
