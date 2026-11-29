@@ -3,7 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>IPv6 HTTP console · HTTPMock</title>
+    <title>Free IPv6 Reachability Test for Websites and APIs | HTTPMock</title>
+    <meta
+      name="description"
+      content="Check whether your website or API responds over IPv6. Send a free HTTP request from HTTPMock’s IPv6 server and see the remote address, status code, and response time."
+    />
+    <link rel="canonical" href="https://ipv6.httpmock.dev/" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HTTPMock" />
+    <meta property="og:url" content="https://ipv6.httpmock.dev/" />
+    <meta property="og:title" content="Test your website or API over IPv6" />
+    <meta
+      property="og:description"
+      content="Send a free request from our IPv6 server. See which address answered, how long it took, and what your endpoint returned."
+    />
+    <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
     <script
@@ -16,8 +31,12 @@
     <main>
       <header>
         <span class="brand">HTTPMock / Network tools</span>
-        <h1>IPv6 HTTP console</h1>
-        <p>Send a request from our IPv6 server and inspect the response.</p>
+        <h1>Test your website or API over IPv6</h1>
+        <p>
+          Enter a URL to check whether it responds from our IPv6 server. See the
+          remote address, response time, and HTTP status. It’s free, and your
+          own connection doesn’t need IPv6.
+        </p>
       </header>
       <form id="request" novalidate>
         <fieldset id="editor">
@@ -91,6 +110,10 @@
       <footer>
         Protected by Cloudflare Turnstile ·
         <a href="https://www.cloudflare.com/privacypolicy/">Privacy</a>
+        ·
+        <a href="https://github.com/NdoleStudio/httpmock"
+          >GitHub: NdoleStudio/httpmock</a
+        >
       </footer>
     </main>
   </body>

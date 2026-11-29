@@ -9,7 +9,13 @@ if (!output || !siteKey) {
 }
 
 await mkdir(output); // Require a fresh directory; never publish stale files.
-for (const name of ["index.html", "styles.css", "app.js", "send.mjs"]) {
+for (const name of [
+  "index.html",
+  "styles.css",
+  "app.js",
+  "send.mjs",
+  "favicon.ico",
+]) {
   await copyFile(
     new URL(`../ipv6/${name}`, import.meta.url),
     join(output, name),
