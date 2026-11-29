@@ -9,9 +9,11 @@ from organization secrets. The token needs Cloudflare Pages edit access for
 that account.
 The Turnstile verification secret belongs only on the API host.
 
-The `ipv6-pages` CI job tests and packages the static assets on pull requests
-and merge groups without deployment credentials. Pushes to `main` inject the
-public key into the packaged `config.js` and publish to Cloudflare Pages.
+Pull requests and merge groups run **Test IPv6 Tool** and **Test API** without
+deployment credentials. After a PR merges into `main`, both tests run on the
+merged revision. When both pass, **Deploy IPv6 Tool** packages the site with
+the production public key and publishes to Cloudflare Pages; **Deploy API**
+builds, publishes, and rolls out the Docker image.
 
 Before enabling the route, verify outbound IPv6 DNS, routing, and firewall
 isolation on the API host. The egress firewall must deny access to internal

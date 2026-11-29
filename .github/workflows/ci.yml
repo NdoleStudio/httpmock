@@ -1,10 +1,9 @@
-name: Build, Test & Publish
+name: Test and Deploy
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, closed]
   merge_group:
 
 permissions:
@@ -12,10 +11,12 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' }}
 
 jobs:
-  ipv6-pages:
+  test-ipv6:
+    name: Test IPv6 Tool
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,13 +29,41 @@ jobs:
 
       - name: Package static site
         env:
+          IPV6_TURNSTILE_SITE_KEY: ci-placeholder
+        run: node scripts/package-ipv6.mjs "$RUNNER_TEMP/ipv6-pages"
+
+  test-api:
+    name: Test API
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+      - run: go vet -printf=false ./...
+      - run: go test -vet=off ./...
+
+  deploy-ipv6:
+    name: Deploy IPv6 Tool
+    needs: [test-ipv6, test-api]
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Package production site
+        env:
           IPV6_TURNSTILE_SITE_KEY: ${{ vars.IPV6_TURNSTILE_SITE_KEY }}
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" != push ]]; then export IPV6_TURNSTILE_SITE_KEY=ci-placeholder; fi
-          node scripts/package-ipv6.mjs "$RUNNER_TEMP/ipv6-pages"
+        run: node scripts/package-ipv6.mjs "$RUNNER_TEMP/ipv6-pages"
 
       - name: Deploy IPv6 console to Cloudflare Pages
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -43,7 +72,10 @@ jobs:
           : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID}" "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN}" "${PAGES_PROJECT:?Set IPV6_PAGES_PROJECT}"
           npx --yes wrangler@4.169.1 pages deploy "$RUNNER_TEMP/ipv6-pages" --project-name "$PAGES_PROJECT" --branch main
 
-  api:
+  deploy-api:
+    name: Deploy API
+    needs: [test-ipv6, test-api]
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -56,7 +88,6 @@ jobs:
         uses: docker/setup-buildx-action@v4
 
       - name: Log in to the Container registry
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
         with:
           registry: ghcr.io
@@ -64,7 +95,6 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to Docker Hub
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
         with:
           username: ${{ secrets.DOCKER_HUB_USERNAME }}
@@ -93,7 +123,7 @@ jobs:
         with:
           context: ./api
           platforms: linux/amd64
-          push: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+          push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: GIT_COMMIT=${{ env.COMMIT_SHORT_SHA }}
@@ -105,10 +135,8 @@ jobs:
           password: ${{ secrets.DOCKER_HUB_PASSWORD }}
           repository: ndolestudio/httpmock
           readme-filepath: ./README.md
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
       - name: Deploy to Server
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: appleboy/ssh-action@v1.2.5
         env:
           HTTPMOCK_IMAGE: ndolestudio/httpmock@${{ steps.build.outputs.digest }}
