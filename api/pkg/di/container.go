@@ -393,7 +393,8 @@ func (container *Container) registerIPv6(app *fiber.App) {
 		}
 		prefixes = append(prefixes, p)
 	}
-	handlers.RegisterIPv6Route(app, host, services.NewTurnstileVerifier(secret).Verify, services.NewIPv6Probe(prefixes).Run)
+	validator := validators.NewIPv6HandlerValidator(validators.NewTurnstileVerifier(secret).Verify)
+	handlers.RegisterIPv6Route(app, host, validator, services.NewIPv6Probe(prefixes).Run)
 }
 
 // RegisterEchoRoutes registers routes for the /echo

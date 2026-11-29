@@ -1,7 +1,10 @@
 package validators
 
 import (
+	"context"
+	"errors"
 	"fmt"
+	"net/netip"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -13,7 +16,34 @@ import (
 
 var explicitURLScheme = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*://`)
 
-func ValidateIPv6Request(r models.IPv6Request) (models.IPv6Request, []models.FieldError) {
+var ErrTurnstileRejected = errors.New("Turnstile verification rejected")
+
+type IPv6HandlerValidator struct {
+	verify func(context.Context, string) (bool, error)
+}
+
+func NewIPv6HandlerValidator(verify func(context.Context, string) (bool, error)) *IPv6HandlerValidator {
+	return &IPv6HandlerValidator{verify: verify}
+}
+
+func (v *IPv6HandlerValidator) ValidateRequest(ctx context.Context, input models.IPv6Request) (models.IPv6Request, []models.FieldError, error) {
+	token := input.Token
+	input.Token = ""
+	r, issues := validateIPv6Fields(input)
+	if len(issues) != 0 {
+		return r, issues, nil
+	}
+	valid, err := v.verify(ctx, token)
+	if err != nil {
+		return r, nil, err
+	}
+	if !valid {
+		return r, nil, ErrTurnstileRejected
+	}
+	return r, nil, nil
+}
+
+func validateIPv6Fields(r models.IPv6Request) (models.IPv6Request, []models.FieldError) {
 	var issues []models.FieldError
 	add := func(field, message string) {
 		issues = append(issues, models.FieldError{Field: field, Message: message})
@@ -31,6 +61,8 @@ func ValidateIPv6Request(r models.IPv6Request) (models.IPv6Request, []models.Fie
 		add("url", "Enclose an IPv6 address in square brackets.")
 	} else if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Hostname() == "" || u.User != nil || strings.ContainsAny(u.Host, "%\\") || strings.Contains(r.URL, "#") {
 		add("url", "Enter a public HTTP or HTTPS URL without credentials or a fragment.")
+	} else if strings.HasPrefix(authority, "[") && !isIPv6Literal(u.Hostname()) {
+		add("url", "Square brackets must contain an IPv6 address.")
 	} else if port := u.Port(); port != "" {
 		n, e := strconv.Atoi(port)
 		if e != nil || n < 1 || n > 65535 {
@@ -61,6 +93,7 @@ func ValidateIPv6Request(r models.IPv6Request) (models.IPv6Request, []models.Fie
 		add("headers", "Use at most 32 headers.")
 		return r, issues
 	}
+
 	total := 0
 	for i, h := range r.Headers {
 		total += len(h.Name) + len(h.Value)
@@ -81,4 +114,9 @@ func ValidateIPv6Request(r models.IPv6Request) (models.IPv6Request, []models.Fie
 		add("headers", "Headers exceed 16 KiB.")
 	}
 	return r, issues
+}
+
+func isIPv6Literal(host string) bool {
+	a, err := netip.ParseAddr(host)
+	return err == nil && a.Is6()
 }

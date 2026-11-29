@@ -7,12 +7,13 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/NdoleStudio/httpmock/pkg/validators"
 	"github.com/gofiber/fiber/v2"
 )
 
 func TestIPv6AuthorityAndHeaderBounds(t *testing.T) {
 	app := fiber.New()
-	RegisterIPv6Route(app, "api.test", func(context.Context, string) (bool, error) { return false, nil }, nil)
+	RegisterIPv6Route(app, "api.test", validators.NewIPv6HandlerValidator(func(context.Context, string) (bool, error) { return false, nil }), nil)
 	for _, tc := range []struct {
 		host, forwarded, method string
 		status                  int

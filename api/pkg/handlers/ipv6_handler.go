@@ -12,7 +12,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-func RegisterIPv6Route(app *fiber.App, host string, verify func(context.Context, string) (bool, error), probe func(context.Context, models.IPv6Request) models.IPv6Result) {
+func RegisterIPv6Route(app *fiber.App, host string, validator *validators.IPv6HandlerValidator, probe func(context.Context, models.IPv6Request) models.IPv6Result) {
 	slots := make(chan struct{}, 100)
 	app.All("/ipv6", func(c *fiber.Ctx) error {
 		authority := string(c.Context().Host())
@@ -61,18 +61,16 @@ func RegisterIPv6Route(app *fiber.App, host string, verify func(context.Context,
 			}
 			return msg(400, "Invalid request JSON.")
 		}
-		input, issues := validators.ValidateIPv6Request(input)
+		input, issues, err := validator.ValidateRequest(c.UserContext(), input)
 		if len(issues) > 0 {
 			return c.Status(422).JSON(fiber.Map{"errors": issues})
 		}
-		valid, err := verify(c.UserContext(), input.Token)
+		if errors.Is(err, validators.ErrTurnstileRejected) {
+			return msg(403, "Verification failed. Please retry.")
+		}
 		if err != nil {
 			return msg(503, "Verification service unavailable. Please retry.")
 		}
-		if !valid {
-			return msg(403, "Verification failed. Please retry.")
-		}
-		input.Token = ""
 		return c.JSON(probe(c.UserContext(), input))
 	})
 }

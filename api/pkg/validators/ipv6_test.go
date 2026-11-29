@@ -14,7 +14,7 @@ func TestIPv6URLAuthority(t *testing.T) {
 		{"ftp://example.org/path", ""},
 		{"https://2606:4700::abcd:8080/path", ""},
 	} {
-		r, issues := ValidateIPv6Request(models.IPv6Request{URL: tc.input})
+		r, issues := validateIPv6Fields(models.IPv6Request{URL: tc.input})
 		if tc.want != "" {
 			if r.URL != tc.want || len(issues) != 0 {
 				t.Errorf("%s: %s %v", tc.input, r.URL, issues)
@@ -28,13 +28,13 @@ func TestIPv6URLAuthority(t *testing.T) {
 }
 
 func TestValidateIPv6Request(t *testing.T) {
-	r, issues := ValidateIPv6Request(models.IPv6Request{URL: "example.org:8443/path?q=a"})
+	r, issues := validateIPv6Fields(models.IPv6Request{URL: "example.org:8443/path?q=a"})
 	if len(issues) != 0 || r.URL != "https://example.org:8443/path?q=a" || r.Method != "GET" || *r.TimeoutSeconds != 5 {
 		t.Fatal(r, issues)
 	}
 
 	r.Headers = []models.HeaderPair{{Name: "Example", Value: "ok"}, {Name: "Host", Value: "elsewhere"}}
-	_, issues = ValidateIPv6Request(r)
+	_, issues = validateIPv6Fields(r)
 	if len(issues) != 1 || issues[0].Field != "headers[1].name" {
 		t.Fatal(issues)
 	}
@@ -42,7 +42,7 @@ func TestValidateIPv6Request(t *testing.T) {
 
 func TestIPv6QueryWithBody(t *testing.T) {
 	input := models.IPv6Request{URL: "https://example.org/search", Method: "QUERY", Body: `{"name":"example"}`}
-	r, issues := ValidateIPv6Request(input)
+	r, issues := validateIPv6Fields(input)
 	if len(issues) != 0 || r.Method != input.Method || r.Body != input.Body {
 		t.Fatal(r, issues)
 	}

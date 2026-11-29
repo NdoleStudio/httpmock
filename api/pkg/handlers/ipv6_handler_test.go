@@ -9,13 +9,14 @@ import (
 	"time"
 
 	"github.com/NdoleStudio/httpmock/pkg/models"
+	"github.com/NdoleStudio/httpmock/pkg/validators"
 	"github.com/gofiber/fiber/v2"
 )
 
 func TestIPv6Route(t *testing.T) {
 	app := fiber.New()
 	probes := 0
-	RegisterIPv6Route(app, "api.test", func(_ context.Context, s string) (bool, error) { return s == "valid", nil }, func(context.Context, models.IPv6Request) models.IPv6Result {
+	RegisterIPv6Route(app, "api.test", validators.NewIPv6HandlerValidator(func(_ context.Context, s string) (bool, error) { return s == "valid", nil }), func(context.Context, models.IPv6Request) models.IPv6Result {
 		probes++
 		return models.IPv6Result{Outcome: "response", Status: 403}
 	})
@@ -44,7 +45,7 @@ func TestIPv6ConcurrentSubmissions(t *testing.T) {
 	var once sync.Once
 	unblock := func() { once.Do(func() { close(release) }) }
 	defer unblock()
-	RegisterIPv6Route(app, "api.test", func(context.Context, string) (bool, error) { entered <- struct{}{}; <-release; return false, nil }, nil)
+	RegisterIPv6Route(app, "api.test", validators.NewIPv6HandlerValidator(func(context.Context, string) (bool, error) { entered <- struct{}{}; <-release; return false, nil }), nil)
 	request := func() int {
 		req := httptest.NewRequest("POST", "https://api.test/ipv6", strings.NewReader(`{"url":"example.org"}`))
 		req.Header.Set("Content-Type", "application/json")
