@@ -16,6 +16,8 @@ for (const name of [
   "send.mjs",
   "favicon.ico",
   "github-mark.svg",
+  "robots.txt",
+  "sitemap.xml",
 ]) {
   await copyFile(
     new URL(`../ipv6/${name}`, import.meta.url),
