@@ -1,9 +1,16 @@
 # IPv6 HTTP console
 
-Publish `ipv6` as a static Cloudflare Pages output directory with no build
-command. Attach `ipv6.httpmock.dev`. Create an **invisible** Turnstile widget
-for that hostname and put the public site key in `config.js`. The secret
-belongs only on the API host.
+Create a Cloudflare Pages **Direct Upload** project with production branch
+`main` and attach `ipv6.httpmock.dev`. Create an **invisible** Turnstile
+widget for that hostname. In GitHub Actions settings, set repository variables
+`IPV6_PAGES_PROJECT` (the project name), `CLOUDFLARE_ACCOUNT_ID`, and
+`IPV6_TURNSTILE_SITE_KEY` (public key). Add the `CLOUDFLARE_API_TOKEN`
+repository secret with Cloudflare Pages edit access scoped to that account.
+The Turnstile verification secret belongs only on the API host.
+
+The `ipv6-pages` CI job tests and packages the static assets on pull requests
+and merge groups without deployment credentials. Pushes to `main` inject the
+public key into the packaged `config.js` and publish to Cloudflare Pages.
 
 Before enabling the route, verify outbound IPv6 DNS, routing, and firewall
 isolation on the API host. The egress firewall must deny access to internal
