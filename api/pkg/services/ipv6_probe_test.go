@@ -38,6 +38,29 @@ func TestIPv6ConnectTimeoutReportsAttemptButNotPeer(t *testing.T) {
 	}
 }
 
+func TestIPv6BodyTimeoutPreservesPartialResponse(t *testing.T) {
+	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Fixture", "partial")
+		w.WriteHeader(http.StatusBadGateway)
+		_, _ = w.Write([]byte("first bytes"))
+		w.(http.Flusher).Flush()
+		<-r.Context().Done()
+	}))
+	defer fixture.Close()
+	p := NewIPv6Probe(nil)
+	p.dial = func(ctx context.Context, _, _ string) (net.Conn, error) {
+		return (&net.Dialer{}).DialContext(ctx, "tcp", fixture.Listener.Addr().String())
+	}
+	timeout := 1
+	r := p.Run(context.Background(), models.IPv6Request{URL: "http://[2606:4700:4700::1111]", Method: "GET", TimeoutSeconds: &timeout})
+	if r.Status != http.StatusBadGateway || !slices.Contains(r.Headers, models.HeaderPair{Name: "X-Fixture", Value: "partial"}) || r.Body != "first bytes" || !r.Truncated {
+		t.Fatalf("lost partial response: %+v", r)
+	}
+	if r.Outcome != "failure" || r.Error == nil || r.Error.Category != "timeout" || r.Error.Message != "The probe timed out during the response body read." {
+		t.Fatalf("unexpected failure: %+v", r.Error)
+	}
+}
+
 func TestIPv6Probe(t *testing.T) {
 	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/binary" {
