@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"net/netip"
 )
 
 const MaxIPv6Headers = 32
@@ -65,13 +66,15 @@ type ProbeError struct {
 }
 
 type IPv6Result struct {
-	Outcome   string       `json:"outcome"`
-	ElapsedMs int64        `json:"elapsedMs"`
-	PeerIP    string       `json:"peerIp,omitempty"`
-	Status    int          `json:"status,omitempty"`
-	Headers   []HeaderPair `json:"headers"`
-	Body      string       `json:"body"`
-	Encoding  string       `json:"encoding,omitempty"`
-	Truncated bool         `json:"truncated"`
-	Error     *ProbeError  `json:"error,omitempty"`
+	Outcome      string       `json:"outcome"`
+	ElapsedMs    int64        `json:"elapsedMs"`
+	PeerIP       string       `json:"peerIp,omitempty"`
+	ResolvedIPs  []netip.Addr `json:"resolvedIps,omitempty"`
+	AttemptedIPs []netip.Addr `json:"attemptedIps,omitempty"`
+	Status       int          `json:"status,omitempty"`
+	Headers      []HeaderPair `json:"headers"`
+	Body         string       `json:"body"`
+	Encoding     string       `json:"encoding,omitempty"`
+	Truncated    bool         `json:"truncated"`
+	Error        *ProbeError  `json:"error,omitempty"`
 }

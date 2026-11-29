@@ -61,9 +61,18 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	defer func() { result.ElapsedMs = time.Since(start).Milliseconds() }()
 	ctx, cancel := context.WithTimeout(parent, time.Duration(*r.TimeoutSeconds)*time.Second)
 	defer cancel()
-	fail := func(category, msg string) models.IPv6Result {
-		if ctx.Err() != nil {
-			category, msg = "timeout", "The request deadline expired."
+	fail := func(category, msg string, cause error) models.IPv6Result {
+		var netErr net.Error
+		switch {
+		case errors.Is(ctx.Err(), context.Canceled):
+			category, msg = "cancelled", "The probe was cancelled."
+		case errors.Is(ctx.Err(), context.DeadlineExceeded), errors.Is(cause, context.DeadlineExceeded), errors.As(cause, &netErr) && netErr.Timeout():
+			stage := map[string]string{"dns": "DNS lookup", "connect": "TCP connection setup", "tls": "the TLS handshake", "http": "the HTTP exchange before response headers arrived", "read": "the response body read"}[category]
+			msg = "The probe timed out."
+			if stage != "" {
+				msg = "The probe timed out during " + stage + "."
+			}
+			category = "timeout"
 		}
 		result.Outcome = "failure"
 		result.Error = &models.ProbeError{Category: category, Message: msg}
@@ -71,7 +80,7 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	}
 	req, err := http.NewRequestWithContext(ctx, r.Method, r.URL, strings.NewReader(r.Body))
 	if err != nil {
-		return fail("destination", "Invalid destination URL.")
+		return fail("destination", "Invalid destination URL.", err)
 	}
 	host := req.URL.Hostname()
 	var addrs []netip.Addr
@@ -80,14 +89,15 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	} else {
 		addrs, err = p.lookup(ctx, "ip6", host)
 		if err != nil || len(addrs) == 0 {
-			return fail("dns", "No reachable IPv6 address was resolved.")
+			return fail("dns", "DNS did not return a usable IPv6 address.", err)
 		}
 	}
 	for _, a := range addrs {
 		if !p.allowed(a) {
-			return fail("destination", "Destination is not a permitted public IPv6 address.")
+			return fail("destination", "Destination is not a permitted public IPv6 address.", nil)
 		}
 	}
+	result.ResolvedIPs = addrs
 	port := req.URL.Port()
 	if port == "" {
 		if req.URL.Scheme == "https" {
@@ -97,6 +107,9 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 		}
 	}
 	var peer atomic.Pointer[string]
+	var attempted atomic.Int32
+	var tlsStarted atomic.Bool
+	var tlsComplete atomic.Bool
 	var tlsFailed atomic.Bool
 	tr := &http.Transport{
 		DisableCompression: true, DisableKeepAlives: true, MaxResponseHeaderBytes: 64 << 10,
@@ -109,6 +122,7 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 				}
 				budget := time.Until(deadline) / time.Duration(len(addrs)-i)
 				attempt, stop := context.WithTimeout(ctx, budget)
+				attempted.Store(int32(i + 1))
 				conn, err := p.dial(attempt, "tcp6", net.JoinHostPort(ip.String(), port))
 				stop()
 				if err != nil {
@@ -126,30 +140,34 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	for _, h := range r.Headers {
 		req.Header.Add(h.Name, h.Value)
 	}
-	trace := &httptrace.ClientTrace{TLSHandshakeDone: func(_ tls.ConnectionState, e error) { tlsFailed.Store(e != nil) }}
+	trace := &httptrace.ClientTrace{TLSHandshakeStart: func() { tlsStarted.Store(true) }, TLSHandshakeDone: func(_ tls.ConnectionState, e error) { tlsFailed.Store(e != nil); tlsComplete.Store(e == nil) }}
 	req = req.WithContext(httptrace.WithClientTrace(ctx, trace))
 	resp, err := tr.RoundTrip(req)
+	result.AttemptedIPs = addrs[:attempted.Load()]
 	if addr := peer.Load(); addr != nil {
 		result.PeerIP = *addr
 	}
 	if err != nil {
-		if tlsFailed.Load() {
-			return fail("tls", "TLS negotiation or certificate verification failed.")
+		if tlsFailed.Load() || tlsStarted.Load() && !tlsComplete.Load() {
+			return fail("tls", "TLS negotiation or certificate verification failed.", err)
 		}
 		switch {
 		case errors.Is(err, syscall.ENETUNREACH):
-			return fail("connect", "The tester has no IPv6 network route to this destination.")
+			return fail("connect", "The tester has no IPv6 network route to this destination.", err)
 		case errors.Is(err, syscall.EHOSTUNREACH):
-			return fail("connect", "The destination host was unreachable from the tester over IPv6.")
+			return fail("connect", "The destination host was unreachable from the tester over IPv6.", err)
 		case errors.Is(err, syscall.ECONNREFUSED):
-			return fail("connect", "The IPv6 connection was refused on the requested port.")
+			return fail("connect", "The IPv6 connection was refused on the requested port.", err)
 		}
-		return fail("connect", "Could not complete the HTTP connection.")
+		if result.PeerIP != "" {
+			return fail("http", "Connected over IPv6, but no HTTP response headers were received.", err)
+		}
+		return fail("connect", "Could not establish a TCP connection to the destination over IPv6.", err)
 	}
 	defer resp.Body.Close()
 	result.Status = resp.StatusCode
 	if resp.StatusCode == http.StatusSwitchingProtocols {
-		return fail("destination", "Protocol upgrades are not supported.")
+		return fail("destination", "Protocol upgrades are not supported.", nil)
 	}
 	result.Outcome = "response"
 	for _, encoding := range resp.TransferEncoding {
@@ -178,7 +196,7 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	}
 	if err != nil {
 		result.Truncated = true
-		return fail("read", "Response body was not received completely.")
+		return fail("read", "Response body was not received completely.", err)
 	}
 	return result
 }

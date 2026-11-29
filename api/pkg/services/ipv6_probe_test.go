@@ -26,6 +26,18 @@ func TestIPv6MissingRouteHasNoHTTPStatus(t *testing.T) {
 	}
 }
 
+func TestIPv6ConnectTimeoutReportsAttemptButNotPeer(t *testing.T) {
+	p := NewIPv6Probe(nil)
+	p.dial = func(context.Context, string, string) (net.Conn, error) { return nil, context.DeadlineExceeded }
+	ip := netip.MustParseAddr("2a01:4f8:c17:9e9c::1")
+	p.lookup = func(context.Context, string, string) ([]netip.Addr, error) { return []netip.Addr{ip}, nil }
+	timeout := 5
+	r := p.Run(context.Background(), models.IPv6Request{URL: "https://200.httpmock.dev/", Method: "GET", TimeoutSeconds: &timeout})
+	if !slices.Equal(r.ResolvedIPs, []netip.Addr{ip}) || !slices.Equal(r.AttemptedIPs, r.ResolvedIPs) || r.PeerIP != "" || r.Status != 0 || r.Error == nil || r.Error.Category != "timeout" || r.Error.Message != "The probe timed out during TCP connection setup." {
+		t.Fatal(r)
+	}
+}
+
 func TestIPv6Probe(t *testing.T) {
 	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/binary" {
@@ -57,11 +69,14 @@ func TestIPv6Probe(t *testing.T) {
 	}
 	timeout := 5
 	r := models.IPv6Request{URL: "http://example.test:8443/path", Method: "GET", TimeoutSeconds: &timeout}
-	if result := p.Run(context.Background(), r); result.Error == nil || dials != 0 {
+	if result := p.Run(context.Background(), r); result.Error == nil || dials != 0 || len(result.ResolvedIPs) != 0 || len(result.AttemptedIPs) != 0 {
 		t.Fatal(result, dials)
 	}
 	answers = []netip.Addr{netip.MustParseAddr("2606:4700:4700::1001"), pub}
 	result := p.Run(context.Background(), r)
+	if !slices.Equal(result.ResolvedIPs, answers) || !slices.Equal(result.AttemptedIPs, answers) || result.PeerIP == "" {
+		t.Fatal(result)
+	}
 	if result.Status != 403 || result.Body != "denied" || result.Outcome != "response" || dials != 2 {
 		t.Fatal(result, dials)
 	}
