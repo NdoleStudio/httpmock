@@ -101,6 +101,10 @@ button {
 #method [value="OPTIONS"] {
   color: #999dff;
 }
+#method:has([value="QUERY"]:checked),
+#method [value="QUERY"] {
+  color: #ffab78;
+}
 button {
   cursor: pointer;
 }

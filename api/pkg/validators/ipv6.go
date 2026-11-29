@@ -43,7 +43,7 @@ func ValidateIPv6Request(r models.IPv6Request) (models.IPv6Request, []models.Fie
 		r.Method = "GET"
 	}
 	switch r.Method {
-	case "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS":
+	case "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "QUERY":
 	default:
 		add("method", "Choose a supported method.")
 	}

@@ -15,7 +15,7 @@ or claim that the user's own IPv6 connection works.
   contains the whole-request timeout: 5 seconds by default, 30 seconds max.
 - Accept HTTP and HTTPS URLs with paths, query strings, and custom ports.
   Proposed defaults: GET, HTTPS for a bare domain, Body selected. Offer GET,
-  HEAD, POST, PUT, PATCH, DELETE, and OPTIONS. No tunneling or upgrades.
+  POST, PUT, DELETE, PATCH, HEAD, OPTIONS, and QUERY. No tunneling or upgrades.
 - Hide the response panel until the first Send. On each Send, immediately
   clear the previous result, including headers, body, status, timing, and
   errors. While waiting, show only the current request's progress; never
