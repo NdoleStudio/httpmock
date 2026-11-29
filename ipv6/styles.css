@@ -70,6 +70,37 @@ button {
   padding: 0.5rem 0.7rem;
   max-width: 100%;
 }
+#method {
+  font-weight: 650;
+}
+#method:has([value="GET"]:checked),
+#method [value="GET"] {
+  color: #43d69a;
+}
+#method:has([value="HEAD"]:checked),
+#method [value="HEAD"] {
+  color: #40d4ce;
+}
+#method:has([value="POST"]:checked),
+#method [value="POST"] {
+  color: #ffc857;
+}
+#method:has([value="PUT"]:checked),
+#method [value="PUT"] {
+  color: #48c8ff;
+}
+#method:has([value="PATCH"]:checked),
+#method [value="PATCH"] {
+  color: #c399ff;
+}
+#method:has([value="DELETE"]:checked),
+#method [value="DELETE"] {
+  color: #ff7590;
+}
+#method:has([value="OPTIONS"]:checked),
+#method [value="OPTIONS"] {
+  color: #999dff;
+}
 button {
   cursor: pointer;
 }
@@ -106,6 +137,9 @@ pre {
 textarea {
   resize: vertical;
 }
+#summary {
+  overflow-wrap: anywhere;
+}
 pre,
 dd,
 dt {
@@ -130,11 +164,39 @@ footer {
   margin-top: 2rem;
 }
 @media (max-width: 36rem) {
-  .target,
-  .row {
-    grid-template-columns: 1fr;
+  main {
+    padding: 1.25rem 0.75rem;
+  }
+  fieldset,
+  article {
+    padding: 0.85rem;
+  }
+  .target {
+    grid-template-columns: 7rem minmax(0, 1fr);
   }
   .target button {
-    width: 100%;
+    grid-column: 1 / -1;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #3b4658;
+  }
+  input,
+  select,
+  button {
+    min-height: 44px;
+  }
+  nav button {
+    flex: 1;
+    padding-inline: 0.25rem;
+  }
+  dd {
+    margin-inline-start: 1rem;
+  }
+}
+@media (max-width: 23rem) {
+  .target {
+    grid-template-columns: 1fr;
   }
 }
