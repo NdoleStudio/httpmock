@@ -126,7 +126,7 @@ func (container *Container) App() (app *fiber.App) {
 
 	container.logger.Debug(fmt.Sprintf("creating %T", app))
 
-	app = fiber.New()
+	app = fiber.New(fiber.Config{Network: "tcp"})
 
 	container.registerIPv6(app)
 	app.Use(otelfiber.Middleware())
