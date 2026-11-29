@@ -1,5 +1,5 @@
 import { siteKey, apiURL } from "./config.js";
-import { createSender } from "./send.mjs";
+import { createSender, readProbeResponse } from "./send.mjs";
 
 const $ = (id) => document.getElementById(id);
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
@@ -142,13 +142,7 @@ const send = createSender({
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(40000),
     });
-    const result = await res.json();
-    if (!res.ok)
-      throw Object.assign(
-        Error(result.message || "Correct the highlighted fields."),
-        { issues: result.errors },
-      );
-    return result;
+    return readProbeResponse(res);
   },
   success(r) {
     $("response").hidden = false;

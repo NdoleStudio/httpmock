@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>IPv6 Tester</title>
+    <title>IPv6 Tester - Mock HTTP Server</title>
     <meta
       name="description"
       content="Test your website or API for IPv6 reachability for free. See the server’s IPv6 address, HTTP status, and response time, even from an IPv4-only connection."
@@ -46,6 +46,19 @@
       }
     </script>
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      if (location.hostname === "ipv6.httpmock.dev") {
+        window.clarity =
+          window.clarity ||
+          function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          };
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.clarity.ms/tag/zla8kviasu";
+        document.head.append(tag);
+      }
+    </script>
     <script type="module" src="app.js"></script>
     <script
       async
@@ -75,7 +88,7 @@
           <code>2a01:4f8:c17:9e9c::/64</code> range in Germany.
         </p>
       </header>
-      <form id="request" novalidate>
+      <form id="request" data-clarity-mask="true" novalidate>
         <fieldset id="editor">
           <legend>Request</legend>
           <div class="target">
@@ -157,7 +170,7 @@
         <p role="status" id="notice"></p>
         <p role="alert" id="request-error"></p>
       </form>
-      <article id="response" hidden>
+      <article id="response" data-clarity-mask="true" hidden>
         <h2>Response</h2>
         <p id="summary"></p>
         <nav role="tablist" aria-label="Response details">
