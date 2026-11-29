@@ -386,12 +386,14 @@ func (container *Container) registerIPv6(app *fiber.App) {
 		panic("IPv6 probe requires APP_HOSTNAME and TURNSTILE_SECRET_KEY")
 	}
 	var prefixes []netip.Prefix
-	for _, s := range strings.Split(os.Getenv("IPV6_BLOCKED_CIDRS"), ",") {
-		p, e := netip.ParsePrefix(strings.TrimSpace(s))
-		if e != nil || !p.Addr().Is6() {
-			panic("invalid IPv6 prefix in IPV6_BLOCKED_CIDRS")
+	if raw := strings.TrimSpace(os.Getenv("IPV6_BLOCKED_CIDRS")); raw != "" {
+		for _, s := range strings.Split(raw, ",") {
+			p, e := netip.ParsePrefix(strings.TrimSpace(s))
+			if e != nil || !p.Addr().Is6() {
+				panic("invalid IPv6 prefix in IPV6_BLOCKED_CIDRS")
+			}
+			prefixes = append(prefixes, p)
 		}
-		prefixes = append(prefixes, p)
 	}
 	validator := validators.NewIPv6HandlerValidator(validators.NewTurnstileVerifier(secret).Verify)
 	handlers.RegisterIPv6Route(app, host, validator, services.NewIPv6Probe(prefixes).Run)
