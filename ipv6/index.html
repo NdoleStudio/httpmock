@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IPv6 HTTP console · HTTPMock</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+    <script
+      async
+      defer
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand">HTTPMock / Network tools</span>
+        <h1>IPv6 HTTP console</h1>
+        <p>Send a request from our IPv6 server and inspect the response.</p>
+      </header>
+      <form id="request" novalidate>
+        <fieldset id="editor">
+          <legend>Request</legend>
+          <div class="target">
+            <label
+              >Method<select id="method">
+                <option>GET</option>
+                <option>HEAD</option>
+                <option>POST</option>
+                <option>PUT</option>
+                <option>PATCH</option>
+                <option>DELETE</option>
+                <option>OPTIONS</option>
+              </select></label
+            >
+            <label
+              >URL<input
+                id="url"
+                type="text"
+                inputmode="url"
+                placeholder="https://example.com/api"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <button id="send" class="primary">Send</button>
+          </div>
+          <nav role="tablist" aria-label="Request options">
+            <button type="button" data-panel="body-panel">Body</button
+            ><button type="button" data-panel="headers-panel">Headers</button
+            ><button type="button" data-panel="settings-panel">Settings</button>
+          </nav>
+          <section id="body-panel">
+            <label
+              >Request body<textarea
+                id="body"
+                rows="5"
+                spellcheck="false"
+                placeholder="Raw text (optional)"
+              ></textarea>
+            </label>
+          </section>
+          <section id="headers-panel" hidden>
+            <div id="rows"></div>
+            <button id="headers" type="button">Add header</button>
+          </section>
+          <section id="settings-panel" hidden>
+            <label
+              >Timeout (seconds)<input
+                id="timeoutSeconds"
+                type="number"
+                min="1"
+                max="30"
+                value="5"
+            /></label>
+          </section>
+        </fieldset>
+        <div id="captcha"></div>
+        <p role="status" id="notice"></p>
+      </form>
+      <article id="response" hidden>
+        <h2>Response</h2>
+        <p id="summary"></p>
+        <nav role="tablist" aria-label="Response details">
+          <button type="button" data-panel="result-body">Body</button
+          ><button type="button" data-panel="result-headers">Headers</button>
+        </nav>
+        <section id="result-body"><pre id="preview"></pre></section>
+        <section id="result-headers" hidden><dl id="pairs"></dl></section>
+      </article>
+      <footer>
+        Protected by Cloudflare Turnstile ·
+        <a href="https://www.cloudflare.com/privacypolicy/">Privacy</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: #10151d;
+  color: #eef3f8;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 60rem;
+  margin: auto;
+  padding: clamp(1rem, 5vw, 4rem) 1rem;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  margin: 0.6rem 0;
+}
+h2 {
+  margin: 0;
+}
+.brand,
+a {
+  color: #8edfc7;
+}
+p,
+footer {
+  color: #bcc8d6;
+}
+fieldset,
+article {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem;
+  border: 1px solid #3b4658;
+  border-radius: 0.7rem;
+  background: #18202a;
+  min-width: 0;
+}
+legend {
+  font-weight: 650;
+}
+label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.target,
+.row {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 0.6rem;
+  align-items: end;
+}
+.row {
+  grid-template-columns: 1fr 2fr auto;
+  margin-bottom: 0.6rem;
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: #10151d;
+  border: 1px solid #536274;
+  border-radius: 0.35rem;
+  padding: 0.5rem 0.7rem;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.primary {
+  background: #96ebcd;
+  color: #10271f;
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  gap: 0.3rem;
+  border-bottom: 1px solid #3b4658;
+  margin: 0.8rem 0 1rem;
+}
+nav button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+nav [aria-selected="true"] {
+  border-bottom-color: #96ebcd;
+}
+textarea,
+pre {
+  font:
+    0.95rem/1.5 ui-monospace,
+    monospace;
+}
+textarea {
+  resize: vertical;
+}
+pre,
+dd,
+dt {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+dt {
+  font-weight: 650;
+}
+:focus-visible {
+  outline: 2px solid #8cc9ff;
+  outline-offset: 2px;
+}
+[aria-invalid="true"] {
+  border: 2px solid #ff8585;
+}
+.error {
+  color: #ffa8a8;
+}
+footer {
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+@media (max-width: 36rem) {
+  .target,
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .target button {
+    width: 100%;
+  }
+}

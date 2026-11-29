@@ -126,6 +126,7 @@ func (container *Container) App() (app *fiber.App) {
 
 	app = fiber.New()
 
+	registerIPv6(app)
 	app.Use(otelfiber.Middleware())
 
 	ctxLogger := logger(2).WithCodeNamespace(fmt.Sprintf("%T", container))

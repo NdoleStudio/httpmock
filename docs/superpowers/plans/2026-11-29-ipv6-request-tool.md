@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Public `POST /ipv6` on the API hostname only. No rate limiting in v1.
+- Public `POST /ipv6` on the API hostname only. Limit simultaneous submissions to 100 per process before verification; no requests-per-second quota.
 - HTTP/HTTPS, public IPv6, custom ports; no proxies, redirects, upgrades, or IPv4 fallback.
 - Default 5 seconds, range 1-30 seconds; 64 KiB request body, 32 custom header pairs totaling at most 16 KiB, 64 KiB upstream response headers, 256 KiB response body preview.
 - No request persistence or sensitive telemetry. No React, framework, dependency installation or build for Pages; no changes to the Next.js frontend.

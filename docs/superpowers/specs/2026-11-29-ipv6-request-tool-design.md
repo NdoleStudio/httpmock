@@ -64,6 +64,9 @@ request history, accounts, or changes to the existing Next.js frontend.
   verification fails or is unavailable. Never expose the secret on Pages.
   **No rate limiting in v1.** Turnstile is a submission check, not a
   guarantee against high traffic.
+- Allow 100 in-flight submissions per API process, shared across callers.
+  Reject excess submissions immediately with 503 before Turnstile verification;
+  release the slot on every outcome. No requests-per-second quota.
 - Only dial validated public IPv6 addresses. Reject local, special-purpose,
   translation, and infrastructure destinations, including the deployment's
   own internal networks even if globally numbered. Resolve once per attempt

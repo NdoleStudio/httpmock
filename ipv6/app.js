@@ -1,0 +1,214 @@
+import { siteKey, apiURL } from "./config.js";
+import { createSender } from "./send.mjs";
+
+const $ = (id) => document.getElementById(id);
+function activate(tab) {
+  for (const button of tab.parentElement.children) {
+    const active = button === tab;
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+    $(button.dataset.panel).hidden = !active;
+  }
+}
+for (const list of document.querySelectorAll('[role="tablist"]')) {
+  const tabs = [...list.children];
+  for (const [i, tab] of tabs.entries()) {
+    const panel = $(tab.dataset.panel);
+    tab.id = "tab-" + panel.id;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    tab.onclick = () => activate(tab);
+    tab.onkeydown = (e) => {
+      const next = {
+        ArrowRight: i + 1,
+        ArrowLeft: i - 1,
+        Home: 0,
+        End: tabs.length - 1,
+      }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      activate(target);
+      target.focus();
+    };
+  }
+  activate(tabs[0]);
+}
+function addRow() {
+  const row = document.createElement("div");
+  row.className = "row";
+  for (const name of ["Name", "Value"]) {
+    const label = document.createElement("label");
+    label.textContent = name;
+    const input = document.createElement("input");
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    label.append(input);
+    row.append(label);
+  }
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Remove";
+  remove.onclick = () => row.remove();
+  row.append(remove);
+  $("rows").append(row);
+  return row;
+}
+$("headers").onclick = () => addRow().querySelector("input").focus();
+addRow();
+
+function getToken() {
+  return new Promise((resolve, reject) => {
+    if (!window.turnstile || !siteKey) {
+      reject(
+        Error("Verification is unavailable. Please reload and try again."),
+      );
+      return;
+    }
+    let widget;
+    const finish = (fn, value) => {
+      clearTimeout(timer);
+      if (widget !== undefined) window.turnstile.remove(widget);
+      fn(value);
+    };
+    const failed = () =>
+      finish(reject, Error("Verification failed. Please retry."));
+    const timer = setTimeout(failed, 30000);
+    try {
+      widget = window.turnstile.render("#captcha", {
+        sitekey: siteKey,
+        action: "ipv6_request",
+        execution: "execute",
+        callback: (value) => finish(resolve, value),
+        "expired-callback": failed,
+        "error-callback": failed,
+      });
+      window.turnstile.execute(widget);
+    } catch {
+      failed();
+    }
+  });
+}
+let fields = new Map();
+let focusAfterSend;
+const knownStatus = new Set(
+  "100 101 102 103 200 201 202 203 204 205 206 207 208 226 300 301 302 303 304 307 308 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511"
+    .split(" ")
+    .map(Number),
+);
+const send = createSender({
+  begin() {
+    $("editor").disabled = true;
+    $("send").disabled = true;
+    $("response").hidden = true;
+    $("notice").textContent = "Sending request…";
+    for (const id of ["summary", "pairs", "preview"]) $(id).replaceChildren();
+    document.querySelectorAll(".error").forEach((el) => el.remove());
+    document.querySelectorAll("[aria-invalid]").forEach((el) => {
+      el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
+    });
+    focusAfterSend = undefined;
+  },
+  token: getToken,
+  async post(payload) {
+    const res = await fetch(apiURL, {
+      method: "POST",
+      credentials: "omit",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(40000),
+    });
+    const result = await res.json();
+    if (!res.ok)
+      throw Object.assign(
+        Error(result.message || "Correct the highlighted fields."),
+        { issues: result.errors },
+      );
+    return result;
+  },
+  success(r) {
+    $("response").hidden = false;
+    activate($("tab-result-body"));
+    $("notice").textContent = r.error?.message || "Response received.";
+    if (r.status) {
+      const link = document.createElement("a");
+      link.href =
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" +
+        (knownStatus.has(r.status) ? `/${r.status}` : "");
+      link.textContent = `HTTP ${r.status}`;
+      $("summary").append(link, " · ");
+    }
+    $("summary").append(
+      [
+        r.peerIp,
+        `${r.elapsedMs} ms`,
+        r.truncated && "Incomplete preview",
+        r.encoding === "base64" && "Base64",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    );
+    $("preview").textContent = r.body || "";
+    for (const h of r.headers || []) {
+      const k = document.createElement("dt"),
+        v = document.createElement("dd");
+      k.textContent = h.name;
+      v.textContent = h.value;
+      $("pairs").append(k, v);
+    }
+  },
+  failure(error) {
+    $("notice").textContent = error.message;
+    for (const [i, issue] of (error.issues || []).entries()) {
+      const input = fields.get(issue.field);
+      if (!input) continue;
+      const detail = document.createElement("small");
+      detail.id = `issue-${i}`;
+      detail.className = "error";
+      detail.textContent = issue.message;
+      input.after(detail);
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", detail.id);
+      focusAfterSend ??= input;
+    }
+  },
+  end() {
+    $("editor").disabled = false;
+    $("send").disabled = false;
+    if (focusAfterSend) {
+      const panel = focusAfterSend.closest("[role=tabpanel]");
+      if (panel) activate($("tab-" + panel.id));
+      focusAfterSend.focus();
+    }
+  },
+});
+$("request").onsubmit = (e) => {
+  e.preventDefault();
+  if ($("send").disabled) return;
+  fields = new Map(
+    ["method", "url", "body", "headers", "timeoutSeconds"].map((k) => [
+      k,
+      $(k),
+    ]),
+  );
+  const headers = [];
+  for (const row of $("rows").children) {
+    const [name, value] = row.querySelectorAll("input");
+    if (!name.value && !value.value) continue;
+    fields.set(`headers[${headers.length}].name`, name);
+    fields.set(`headers[${headers.length}].value`, value);
+    headers.push({ name: name.value, value: value.value });
+  }
+  const seconds = Number($("timeoutSeconds").value);
+  void send({
+    url: $("url").value,
+    method: $("method").value,
+    body: $("body").value,
+    headers,
+    timeoutSeconds: Number.isInteger(seconds) ? seconds : 0,
+  });
+};

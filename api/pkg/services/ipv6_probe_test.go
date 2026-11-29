@@ -1,0 +1,56 @@
+package services
+
+import (
+	"context"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"net/netip"
+	"slices"
+	"testing"
+
+	"github.com/NdoleStudio/httpmock/pkg/models"
+)
+
+func TestIPv6Probe(t *testing.T) {
+	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/binary" {
+			w.Header().Set("Content-Type", "application/octet-stream")
+			w.(http.Flusher).Flush()
+			_, _ = w.Write([]byte{1, 2, 3})
+			return
+		}
+		w.Header().Add("Example", "one")
+		w.Header().Add("Example", "two")
+		w.WriteHeader(403)
+		_, _ = w.Write([]byte("denied"))
+	}))
+	defer fixture.Close()
+	p := NewIPv6Probe(nil)
+	pub := netip.MustParseAddr("2606:4700:4700::1111")
+	answers := []netip.Addr{pub, netip.IPv6Loopback()}
+	p.lookup = func(context.Context, string, string) ([]netip.Addr, error) { return answers, nil }
+	dials := 0
+	p.dial = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		dials++
+		if network != "tcp6" || addr != "[2606:4700:4700::1111]:8443" {
+			t.Fatal(network, addr)
+		}
+		return (&net.Dialer{}).DialContext(ctx, "tcp", fixture.Listener.Addr().String())
+	}
+	timeout := 5
+	r := models.IPv6Request{URL: "http://example.test:8443/path", Method: "GET", TimeoutSeconds: &timeout}
+	if result := p.Run(context.Background(), r); result.Error == nil || dials != 0 {
+		t.Fatal(result, dials)
+	}
+	answers = []netip.Addr{pub}
+	result := p.Run(context.Background(), r)
+	if result.Status != 403 || result.Body != "denied" || result.Outcome != "response" || dials != 1 {
+		t.Fatal(result, dials)
+	}
+	r.URL = "http://example.test:8443/binary"
+	result = p.Run(context.Background(), r)
+	if result.Encoding != "base64" || result.Body != "AQID" || !slices.Contains(result.Headers, models.HeaderPair{Name: "Transfer-Encoding", Value: "chunked"}) {
+		t.Fatal(result)
+	}
+}
