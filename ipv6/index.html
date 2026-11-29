@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IPv6 Tester</title>
+    <meta
+      name="description"
+      content="Test your website or API for IPv6 reachability for free. See the server’s IPv6 address, HTTP status, and response time, even from an IPv4-only connection."
+    />
+    <link rel="canonical" href="https://ipv6.httpmock.dev/" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HTTPMock" />
+    <meta property="og:url" content="https://ipv6.httpmock.dev/" />
+    <meta
+      property="og:title"
+      content="IPv6 Tester: Check your website or API"
+    />
+    <meta
+      property="og:description"
+      content="Send a free request from our IPv6 server. See which address answered, how long it took, and what your endpoint returned."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="IPv6 Tester: Check your website or API"
+    />
+    <meta
+      name="twitter:description"
+      content="Send a free IPv6 request to your website or API. See which address responds, the HTTP status, and how long the request takes."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://ipv6.httpmock.dev/#app",
+        "name": "IPv6 Tester",
+        "url": "https://ipv6.httpmock.dev/",
+        "description": "Free online tool for testing whether a website or API responds to HTTP requests over IPv6.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en"
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+    <script
+      async
+      defer
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>IPv6 Tester</h1>
+        <p>
+          This is a free tool to verify if your API or website is reachable via
+          IPv6 which is becoming popular as
+          <a href="https://www.google.com/intl/en/ipv6/statistics.html"
+            >more than 50%<span aria-hidden="true">↗</span></a
+          >
+          of Google’s users reached it over IPv6.
+        </p>
+        <p>
+          Enter your URL to send a free request from our IPv6 server. You'll
+          also be able to see your server's IPv6 address, response time, and
+          HTTP status, even if your own connection doesn’t support IPv6.
+        </p>
+        <p>
+          Requests to your server will come from our IPv6 addresses in the
+          <code>2a01:4f8:c17:9e9c::/64</code> range in Germany.
+        </p>
+      </header>
+      <form id="request" novalidate>
+        <fieldset id="editor">
+          <legend>Request</legend>
+          <div class="target">
+            <label
+              >Method<select id="method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+                <option value="PATCH">PATCH</option>
+                <option value="HEAD">HEAD</option>
+                <option value="OPTIONS">OPTIONS</option>
+                <option value="QUERY">QUERY</option>
+              </select></label
+            >
+            <label
+              >URL<input
+                id="url"
+                type="text"
+                inputmode="url"
+                placeholder="https://example.com/api"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <button id="send" class="primary">Send</button>
+          </div>
+          <nav role="tablist" aria-label="Request options">
+            <button type="button" data-panel="body-panel">Body</button
+            ><button type="button" data-panel="headers-panel">Headers</button
+            ><button type="button" data-panel="settings-panel">Settings</button>
+          </nav>
+          <section id="body-panel">
+            <label
+              >Request body<textarea
+                id="body"
+                rows="5"
+                spellcheck="false"
+                placeholder="Raw text (optional)"
+              ></textarea>
+            </label>
+          </section>
+          <section id="headers-panel" hidden>
+            <div id="rows"></div>
+            <button id="headers" class="header-action" type="button">
+              <span aria-hidden="true">+</span> Add header
+            </button>
+            <template id="remove-header">
+              <button type="button" class="header-action remove-header">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M2.5 4.5h11m-8 0V2.6h5v1.9m-7 0 .8 9h7.4l.8-9M6.5 7v4m3-4v4"
+                  />
+                </svg>
+                Remove
+              </button>
+            </template>
+          </section>
+          <section id="settings-panel" hidden>
+            <label
+              >Request Timeout (seconds)<input
+                id="timeoutSeconds"
+                type="number"
+                min="1"
+                max="30"
+                value="5"
+            /></label>
+          </section>
+        </fieldset>
+        <div id="captcha"></div>
+        <p role="status" id="notice"></p>
+        <p role="alert" id="request-error"></p>
+      </form>
+      <article id="response" hidden>
+        <h2>Response</h2>
+        <p id="summary"></p>
+        <nav role="tablist" aria-label="Response details">
+          <button type="button" data-panel="result-body">Body</button
+          ><button type="button" data-panel="result-headers">Headers</button>
+        </nav>
+        <section id="result-body"><pre id="preview"></pre></section>
+        <section id="result-headers" hidden><dl id="pairs"></dl></section>
+      </article>
+      <footer>
+        <a href="https://www.cloudflare.com/privacypolicy/"
+          >Protected by Cloudflare Turnstile</a
+        >
+        <a href="https://github.com/NdoleStudio/httpmock" class="repo-link">
+          <img src="github-mark.svg" width="20" height="20" alt="" />
+          NdoleStudio/httpmock
+        </a>
+        <button id="theme-toggle" type="button" hidden>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <g id="sun-icon">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </g>
+            <path
+              id="moon-icon"
+              d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"
+            />
+          </svg>
+        </button>
+      </footer>
+    </main>
+  </body>
+</html>

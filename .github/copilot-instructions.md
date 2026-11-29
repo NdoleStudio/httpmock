@@ -37,6 +37,7 @@ pnpm api:model                 # Regenerate TypeScript API models from Swagger
 
 ### Go (API)
 
+- Keep every struct's methods (both pointer and value receivers) in the file that declares the struct. For example, `Container` route registration belongs in `api/pkg/di/container.go`.
 - Error wrapping uses `github.com/palantir/stacktrace` (`stacktrace.Propagate`)
 - Logging/tracing via custom `telemetry.Logger` and `telemetry.Tracer` interfaces
 - Handlers embed a base `handler` struct for shared response helpers (`responseOK`, `responseBadRequest`, etc.)
