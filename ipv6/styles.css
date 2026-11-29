@@ -193,6 +193,27 @@ dt {
   border: 1px solid light-dark(#b42332, #ff8585);
   background-color: light-dark(#fff5f5, #2c1d24);
 }
+#editor:disabled ~ #notice::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.5em;
+  vertical-align: -0.08em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #editor:disabled ~ #notice::before {
+    animation: request-spin 0.8s linear infinite;
+  }
+}
+@keyframes request-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
 #request-error {
   margin: 0;
 }
