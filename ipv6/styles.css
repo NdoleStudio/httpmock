@@ -204,6 +204,14 @@ dt {
 .error {
   color: light-dark(#a22130, #ffa8a8);
 }
+.source-note {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid light-dark(#07559b, #94caff);
+  border-radius: 0.35rem;
+  background: light-dark(#eff6ff, #132738);
+  overflow-wrap: anywhere;
+}
 footer {
   font-size: 0.85rem;
   margin-top: 2rem;
