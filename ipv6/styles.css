@@ -171,6 +171,8 @@ footer {
 }
 .repo-link {
   display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   vertical-align: middle;
   padding: 0.3rem;
 }
