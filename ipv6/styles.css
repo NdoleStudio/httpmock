@@ -173,7 +173,21 @@ dt {
 }
 [aria-invalid="true"] {
   border: 2px solid light-dark(#b42332, #ff8585);
+  background-color: light-dark(#fff2f2, #341e27);
 }
+.request-failed fieldset,
+#request-error:not(:empty) {
+  border: 1px solid light-dark(#b42332, #ff8585);
+  background-color: light-dark(#fff5f5, #2c1d24);
+}
+#request-error {
+  margin: 0;
+}
+#request-error:not(:empty) {
+  border-radius: 0.35rem;
+  padding: 0.65rem 0.85rem;
+}
+#request-error,
 .error {
   color: light-dark(#a22130, #ffa8a8);
 }

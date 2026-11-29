@@ -98,6 +98,8 @@ const knownStatus = new Set(
 );
 const send = createSender({
   begin() {
+    $("request").classList.remove("request-failed");
+    $("request-error").textContent = "";
     $("editor").disabled = true;
     $("send").disabled = true;
     $("response").hidden = true;
@@ -160,7 +162,9 @@ const send = createSender({
     }
   },
   failure(error) {
-    $("notice").textContent = error.message;
+    $("notice").textContent = "";
+    $("request").classList.add("request-failed");
+    $("request-error").textContent = `Error: ${error.message}`;
     for (const [i, issue] of (error.issues || []).entries()) {
       const input = fields.get(issue.field);
       if (!input) continue;
