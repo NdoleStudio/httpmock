@@ -19,8 +19,10 @@ Before enabling the route, verify outbound IPv6 DNS, routing, and firewall
 isolation on the API host. The egress firewall must deny access to internal
 services, infrastructure, and any network-specific address translation ranges.
 Set `APP_HOSTNAME=api.httpmock.dev`, `TURNSTILE_SECRET_KEY`, and
-`IPV6_BLOCKED_CIDRS` (comma-separated IPv6 prefixes covering deployment
-infrastructure). Then set `IPV6_PROBE_ENABLED=true` and restart the API.
+`IPV6_PROBE_ENABLED=true`, then recreate the API container.
+`IPV6_BLOCKED_CIDRS` is optional: omit it to allow public IPv6 destinations
+without additional exclusions, or list comma-separated IPv6 prefixes to block.
+It does not select or disable the server's outbound IPv6 address.
 Leave the flag unset to keep the route disabled. Each process admits 100
 in-flight submissions, including verification; excess requests receive 503.
 
