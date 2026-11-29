@@ -147,18 +147,28 @@ const send = createSender({
   success(r) {
     $("response").hidden = false;
     activate($("tab-result-body"));
-    $("notice").textContent = r.error?.message || "Response received.";
+    $("notice").textContent = r.error ? "" : "Response received.";
+    if (r.error)
+      $("request-error").textContent = `Probe failed: ${r.error.message}`;
+    $("response-details").hidden = !r.status;
     if (r.status) {
       const link = document.createElement("a");
       link.href =
         "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" +
         (knownStatus.has(r.status) ? `/${r.status}` : "");
       link.textContent = `HTTP ${r.status}`;
+      link.className = "http-status";
+      link.dataset.family = String(Math.floor(r.status / 100));
       $("summary").append(link, " · ");
+    } else {
+      $("summary").append("HTTP status: none (no response received) · ");
     }
     $("summary").append(
       [
-        r.peerIp,
+        r.resolvedIps?.length &&
+          `Destination IPv6: ${r.resolvedIps.join(", ")}`,
+        r.attemptedIps?.length && `Tried: ${r.attemptedIps.join(", ")}`,
+        r.peerIp && `Connected to: ${r.peerIp}`,
         `${r.elapsedMs} ms`,
         r.truncated && "Incomplete preview",
         r.encoding === "base64" && "Base64",

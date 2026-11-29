@@ -44,6 +44,31 @@ article {
 legend {
   font-weight: 650;
 }
+#response {
+  background: light-dark(#edf5f4, #182927);
+}
+.http-status {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  color: light-dark(#475569, #cbd5e1);
+}
+.http-status[data-family="1"] {
+  color: light-dark(#07559b, #94caff);
+}
+.http-status[data-family="2"] {
+  color: light-dark(#126539, #86e3ab);
+}
+.http-status[data-family="3"] {
+  color: light-dark(#71389f, #d6adff);
+}
+.http-status[data-family="4"] {
+  color: light-dark(#795600, #ffd45c);
+}
+.http-status[data-family="5"] {
+  color: light-dark(#a22130, #ffa8a8);
+}
 label {
   display: grid;
   gap: 0.3rem;
