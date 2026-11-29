@@ -1,10 +1,12 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #10151d);
+  --divider: light-dark(#b6c1ca, #3b4658);
   font:
     16px/1.5 system-ui,
     sans-serif;
-  background: #10151d;
-  color: #eef3f8;
+  background: var(--surface);
+  color: light-dark(#18202a, #eef3f8);
 }
 * {
   box-sizing: border-box;
@@ -24,19 +26,19 @@ h2 {
 }
 .brand,
 a {
-  color: #8edfc7;
+  color: light-dark(#09684f, #8edfc7);
 }
 p,
 footer {
-  color: #bcc8d6;
+  color: light-dark(#445465, #bcc8d6);
 }
 fieldset,
 article {
   margin: 1.5rem 0 0;
   padding: 1.25rem;
-  border: 1px solid #3b4658;
+  border: 1px solid var(--divider);
   border-radius: 0.7rem;
-  background: #18202a;
+  background: light-dark(#f5f7fa, #18202a);
   min-width: 0;
 }
 legend {
@@ -64,7 +66,7 @@ select,
 button {
   font: inherit;
   color: inherit;
-  background: #10151d;
+  background: var(--surface);
   border: 1px solid #536274;
   border-radius: 0.35rem;
   padding: 0.5rem 0.7rem;
@@ -75,35 +77,35 @@ button {
 }
 #method:has([value="GET"]:checked),
 #method [value="GET"] {
-  color: #43d69a;
+  color: light-dark(#087346, #43d69a);
 }
 #method:has([value="HEAD"]:checked),
 #method [value="HEAD"] {
-  color: #40d4ce;
+  color: light-dark(#006f70, #40d4ce);
 }
 #method:has([value="POST"]:checked),
 #method [value="POST"] {
-  color: #ffc857;
+  color: light-dark(#845900, #ffc857);
 }
 #method:has([value="PUT"]:checked),
 #method [value="PUT"] {
-  color: #48c8ff;
+  color: light-dark(#006a99, #48c8ff);
 }
 #method:has([value="PATCH"]:checked),
 #method [value="PATCH"] {
-  color: #c399ff;
+  color: light-dark(#783eac, #c399ff);
 }
 #method:has([value="DELETE"]:checked),
 #method [value="DELETE"] {
-  color: #ff7590;
+  color: light-dark(#b32349, #ff7590);
 }
 #method:has([value="OPTIONS"]:checked),
 #method [value="OPTIONS"] {
-  color: #999dff;
+  color: light-dark(#4e4cb4, #999dff);
 }
 #method:has([value="QUERY"]:checked),
 #method [value="QUERY"] {
-  color: #ffab78;
+  color: light-dark(#99490e, #ffab78);
 }
 button {
   cursor: pointer;
@@ -120,7 +122,7 @@ button:disabled {
 nav {
   display: flex;
   gap: 0.3rem;
-  border-bottom: 1px solid #3b4658;
+  border-bottom: 1px solid var(--divider);
   margin: 0.8rem 0 1rem;
 }
 nav button {
@@ -130,7 +132,7 @@ nav button {
   border-radius: 0;
 }
 nav [aria-selected="true"] {
-  border-bottom-color: #96ebcd;
+  border-bottom-color: light-dark(#09684f, #96ebcd);
 }
 textarea,
 pre {
@@ -154,18 +156,28 @@ dt {
   font-weight: 650;
 }
 :focus-visible {
-  outline: 2px solid #8cc9ff;
+  outline: 2px solid light-dark(#0069a6, #8cc9ff);
   outline-offset: 2px;
 }
 [aria-invalid="true"] {
-  border: 2px solid #ff8585;
+  border: 2px solid light-dark(#b42332, #ff8585);
 }
 .error {
-  color: #ffa8a8;
+  color: light-dark(#a22130, #ffa8a8);
 }
 footer {
   font-size: 0.85rem;
   margin-top: 2rem;
+}
+.repo-link {
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 0.3rem;
+}
+@media (prefers-color-scheme: dark) {
+  .repo-link img {
+    filter: brightness(0) invert(1);
+  }
 }
 @media (max-width: 36rem) {
   main {
@@ -184,7 +196,7 @@ footer {
   .row {
     grid-template-columns: 1fr;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid #3b4658;
+    border-bottom: 1px solid var(--divider);
   }
   input,
   select,
