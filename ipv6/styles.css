@@ -72,7 +72,19 @@ button {
   max-width: 100%;
 }
 #method {
+  appearance: none;
+  padding-right: 1.8rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%237c8998' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 0.7rem 0.5rem;
+  background-position: right 0.65rem center;
   font-weight: 650;
+}
+@media (forced-colors: active) {
+  #method {
+    appearance: auto;
+    background-image: none;
+  }
 }
 #method:has([value="GET"]:checked),
 #method [value="GET"] {
