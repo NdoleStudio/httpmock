@@ -165,7 +165,7 @@ jobs:
             docker pull "$HTTPMOCK_IMAGE"
             printf 'services:\n  api:\n    image: %s\n    restart: unless-stopped\n' "$HTTPMOCK_IMAGE" > docker-compose.deploy.yml
             docker compose -f docker-compose.yml -f docker-compose.deploy.yml up --force-recreate --wait --wait-timeout 120 -d api
-            status=$(curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 3 --max-time 10 --output /dev/null --write-out '%{http_code}' https://200.httpmock.dev/)
+            status=$(curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 3 --retry-max-time 60 --max-time 10 --output /dev/null --write-out '%{http_code}' https://200.httpmock.dev/)
             if [ "$status" != "200" ]; then
               echo "Deployment health check failed: expected HTTP 200, got HTTP $status" >&2
               exit 1
