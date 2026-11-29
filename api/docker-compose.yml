@@ -8,3 +8,9 @@ services:
     env_file: .env
     volumes:
       - ./certs:/app/certs
+    networks:
+      - dualstack
+
+networks:
+  dualstack:
+    enable_ipv6: true
