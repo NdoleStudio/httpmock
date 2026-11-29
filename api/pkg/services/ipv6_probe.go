@@ -153,9 +153,9 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 		}
 		switch {
 		case errors.Is(err, syscall.ENETUNREACH):
-			return fail("connect", "The tester has no IPv6 network route to this destination.", err)
+			return fail("connect", "Our backend server has no IPv6 network route to this destination.", err)
 		case errors.Is(err, syscall.EHOSTUNREACH):
-			return fail("connect", "The destination host was unreachable from the tester over IPv6.", err)
+			return fail("connect", "Our backend server could not reach the destination host over IPv6.", err)
 		case errors.Is(err, syscall.ECONNREFUSED):
 			return fail("connect", "The IPv6 connection was refused on the requested port.", err)
 		}
