@@ -28,6 +28,9 @@ a {
   color: light-dark(#09684f, #8edfc7);
   text-decoration: none;
 }
+p a {
+  font-weight: 700;
+}
 p,
 footer {
   color: light-dark(#445465, #bcc8d6);

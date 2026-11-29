@@ -98,13 +98,26 @@ func (p *IPv6Probe) Run(parent context.Context, r models.IPv6Request) (result mo
 	var tlsFailed atomic.Bool
 	tr := &http.Transport{
 		DisableCompression: true, DisableKeepAlives: true, MaxResponseHeaderBytes: 64 << 10,
-		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
-			conn, e := p.dial(ctx, "tcp6", net.JoinHostPort(addrs[0].String(), port))
-			if e == nil {
+		DialContext: func(_ context.Context, _, _ string) (net.Conn, error) {
+			deadline, _ := ctx.Deadline()
+			var lastErr error
+			for i, ip := range addrs {
+				if err := ctx.Err(); err != nil {
+					return nil, err
+				}
+				budget := time.Until(deadline) / time.Duration(len(addrs)-i)
+				attempt, stop := context.WithTimeout(ctx, budget)
+				conn, err := p.dial(attempt, "tcp6", net.JoinHostPort(ip.String(), port))
+				stop()
+				if err != nil {
+					lastErr = err
+					continue
+				}
 				addr, _, _ := net.SplitHostPort(conn.RemoteAddr().String())
 				peer.Store(&addr)
+				return conn, nil
 			}
-			return conn, e
+			return nil, lastErr
 		},
 	}
 	defer tr.CloseIdleConnections()

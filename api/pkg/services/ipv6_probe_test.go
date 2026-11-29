@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"errors"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -33,6 +34,9 @@ func TestIPv6Probe(t *testing.T) {
 	dials := 0
 	p.dial = func(ctx context.Context, network, addr string) (net.Conn, error) {
 		dials++
+		if addr == "[2606:4700:4700::1001]:8443" {
+			return nil, errors.New("connection refused")
+		}
 		if network != "tcp6" || addr != "[2606:4700:4700::1111]:8443" {
 			t.Fatal(network, addr)
 		}
@@ -43,9 +47,9 @@ func TestIPv6Probe(t *testing.T) {
 	if result := p.Run(context.Background(), r); result.Error == nil || dials != 0 {
 		t.Fatal(result, dials)
 	}
-	answers = []netip.Addr{pub}
+	answers = []netip.Addr{netip.MustParseAddr("2606:4700:4700::1001"), pub}
 	result := p.Run(context.Background(), r)
-	if result.Status != 403 || result.Body != "denied" || result.Outcome != "response" || dials != 1 {
+	if result.Status != 403 || result.Body != "denied" || result.Outcome != "response" || dials != 2 {
 		t.Fatal(result, dials)
 	}
 	r.URL = "http://example.test:8443/binary"
