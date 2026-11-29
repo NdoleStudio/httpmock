@@ -48,9 +48,7 @@ function addRow() {
     label.append(input);
     row.append(label);
   }
-  const remove = document.createElement("button");
-  remove.type = "button";
-  remove.textContent = "Remove";
+  const remove = $("remove-header").content.firstElementChild.cloneNode(true);
   remove.onclick = () => row.remove();
   row.append(remove);
   $("rows").append(row);

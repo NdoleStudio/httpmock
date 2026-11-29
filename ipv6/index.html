@@ -88,7 +88,28 @@
           </section>
           <section id="headers-panel" hidden>
             <div id="rows"></div>
-            <button id="headers" type="button">Add header</button>
+            <button id="headers" class="header-action" type="button">
+              <span aria-hidden="true">+</span> Add header
+            </button>
+            <template id="remove-header">
+              <button type="button" class="header-action remove-header">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M2.5 4.5h11m-8 0V2.6h5v1.9m-7 0 .8 9h7.4l.8-9M6.5 7v4m3-4v4"
+                  />
+                </svg>
+                Remove
+              </button>
+            </template>
           </section>
           <section id="settings-panel" hidden>
             <label

@@ -113,6 +113,19 @@ button:disabled {
   opacity: 0.55;
   cursor: wait;
 }
+.header-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  background: light-dark(#eff6ff, #132738);
+  color: light-dark(#07559b, #94caff);
+  border-color: currentColor;
+}
+.remove-header {
+  background: light-dark(#fff2f2, #341e27);
+  color: light-dark(#a12739, #ffa3ae);
+}
 .primary {
   background: #96ebcd;
   color: #10271f;
