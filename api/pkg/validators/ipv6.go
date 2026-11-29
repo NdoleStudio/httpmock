@@ -3,6 +3,7 @@ package validators
 import (
 	"fmt"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -10,17 +11,25 @@ import (
 	"golang.org/x/net/http/httpguts"
 )
 
+var explicitURLScheme = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*://`)
+
 func ValidateIPv6Request(r models.IPv6Request) (models.IPv6Request, []models.FieldError) {
 	var issues []models.FieldError
 	add := func(field, message string) {
 		issues = append(issues, models.FieldError{Field: field, Message: message})
 	}
 	r.URL = strings.TrimSpace(r.URL)
-	if !strings.HasPrefix(strings.ToLower(r.URL), "https://") && !strings.HasPrefix(strings.ToLower(r.URL), "http://") && !strings.Contains(strings.SplitN(r.URL, "?", 2)[0], "://") {
+	if !explicitURLScheme.MatchString(r.URL) {
 		r.URL = "https://" + r.URL
 	}
+	_, authority, _ := strings.Cut(r.URL, "://")
+	if end := strings.IndexAny(authority, "/?#"); end >= 0 {
+		authority = authority[:end]
+	}
 	u, err := url.ParseRequestURI(r.URL)
-	if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Hostname() == "" || u.User != nil || strings.ContainsAny(u.Host, "%\\") || strings.Contains(r.URL, "#") {
+	if !strings.Contains(authority, "@") && !strings.HasPrefix(authority, "[") && strings.Count(authority, ":") > 1 {
+		add("url", "Enclose an IPv6 address in square brackets.")
+	} else if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Hostname() == "" || u.User != nil || strings.ContainsAny(u.Host, "%\\") || strings.Contains(r.URL, "#") {
 		add("url", "Enter a public HTTP or HTTPS URL without credentials or a fragment.")
 	} else if port := u.Port(); port != "" {
 		n, e := strconv.Atoi(port)
