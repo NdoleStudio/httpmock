@@ -15,8 +15,8 @@ importers:
         specifier: ^2.4.57
         version: 2.4.57(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       '@primer/css':
-        specifier: ^22.3.2
-        version: 22.3.2(@primer/primitives@11.10.0)
+        specifier: ^22.3.3
+        version: 22.3.3(@primer/primitives@11.10.0)
       '@primer/octicons-react':
         specifier: ^19.42.0
         version: 19.42.0(react@19.3.0)
@@ -591,8 +591,8 @@ packages:
   '@primer/behaviors@1.10.3':
     resolution: {integrity: sha512-cxxWDeR5IE7vdL0Ca0RAAAuPVrU+Bo8CSP1WfawGo4rEP1sZTi7hwl5i7TT0jCTCR0C9IfnQBfSPAkz0oznxUw==}
 
-  '@primer/css@22.3.2':
-    resolution: {integrity: sha512-Vjx7U/ILnGsEQP+cZ4p8blVTFcjE2TmwxTICvv5RjoBdS7QacDVllpJo+A9raJB0TxvetPiOqSR7NyHX3hcMKQ==}
+  '@primer/css@22.3.3':
+    resolution: {integrity: sha512-PpWux+RXnqt2ub4F9NJ7JCc5e9VfWLJ9FEbN6wjJj+6XvVElcWw5aw/zW0cAyHmhzhkMqh4lT3WYw7gSRWPn7g==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       '@primer/primitives': 10.x || 11.x
@@ -2363,10 +2363,13 @@ packages:
     resolution: {integrity: sha512-drKKsqvDBxVRn4ySU67iQ5nQBuo/1xyYeBfdhDde112PkqrS3+95KPnpDs5hFRcmrW+q6+gbyywYYYR14oWFtw==}
     engines: {node: '>= 16'}
     peerDependencies:
+      css-to-react-native: '>= 3.2.0'
       react: '>= 16.8.0'
       react-dom: '>= 16.8.0'
       react-native: '>= 0.68.0'
     peerDependenciesMeta:
+      css-to-react-native:
+        optional: true
       react-dom:
         optional: true
       react-native:
@@ -3023,7 +3026,7 @@ snapshots:
 
   '@primer/behaviors@1.10.3': {}
 
-  '@primer/css@22.3.2(@primer/primitives@11.10.0)':
+  '@primer/css@22.3.3(@primer/primitives@11.10.0)':
     dependencies:
       '@primer/primitives': 11.10.0
 
