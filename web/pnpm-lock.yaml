@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@clerk/nextjs':
         specifier: 7.9.22
-        version: 7.9.22(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+        version: 7.9.22(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       '@clerk/themes':
         specifier: ^2.4.57
         version: 2.4.57(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
@@ -43,7 +43,7 @@ importers:
         version: 4.4.0
       next:
         specifier: 16.4.5
-        version: 16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+        version: 16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -73,8 +73,8 @@ importers:
         version: 5.0.16(@types/react@19.3.0)(react@19.3.0)(use-sync-external-store@1.6.0(react@19.3.0))
     devDependencies:
       '@types/node':
-        specifier: ^26.6.3
-        version: 26.6.3
+        specifier: ^26.6.11
+        version: 26.6.11
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
@@ -727,8 +727,8 @@ packages:
   '@types/json5@0.0.29':
     resolution: {integrity: sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==}
 
-  '@types/node@26.6.3':
-    resolution: {integrity: sha512-dsqMQQoeTLqu9wynDD00q573mNzso3IdQOAfHRJqLCcmCFPoGo9A1bDpUcv/9tnKpErQWv9uKeGfl37EIS02Yg==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/react-dom@19.2.3':
     resolution: {integrity: sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==}
@@ -2363,10 +2363,13 @@ packages:
     resolution: {integrity: sha512-drKKsqvDBxVRn4ySU67iQ5nQBuo/1xyYeBfdhDde112PkqrS3+95KPnpDs5hFRcmrW+q6+gbyywYYYR14oWFtw==}
     engines: {node: '>= 16'}
     peerDependencies:
+      css-to-react-native: '>= 3.2.0'
       react: '>= 16.8.0'
       react-dom: '>= 16.8.0'
       react-native: '>= 0.68.0'
     peerDependenciesMeta:
+      css-to-react-native:
+        optional: true
       react-dom:
         optional: true
       react-native:
@@ -2667,12 +2670,12 @@ snapshots:
       - react
       - react-dom
 
-  '@clerk/nextjs@7.9.22(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
+  '@clerk/nextjs@7.9.22(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@clerk/backend': 3.26.4(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       '@clerk/react': 6.18.3(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       '@clerk/shared': 4.43.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
-      next: 16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+      next: 16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.2.4(react@19.3.0)
       server-only: 0.0.1
@@ -3173,7 +3176,7 @@ snapshots:
 
   '@types/json5@0.0.29': {}
 
-  '@types/node@26.6.3':
+  '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
 
@@ -4660,7 +4663,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0):
+  next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.2.4(react@19.3.0))(react@19.3.0):
     dependencies:
       '@next/env': 16.4.5
       '@swc/helpers': 0.5.23
@@ -4679,7 +4682,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.4.5
       '@next/swc-win32-arm64-msvc': 16.4.5
       '@next/swc-win32-x64-msvc': 16.4.5
-      sharp: 0.35.5(@types/node@26.6.3)
+      sharp: 0.35.5(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@babel/core'
       - '@types/node'
@@ -4921,7 +4924,7 @@ snapshots:
       es-errors: 1.3.0
       es-object-atoms: 1.1.2
 
-  sharp@0.35.5(@types/node@26.6.3):
+  sharp@0.35.5(@types/node@26.6.11):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -4952,7 +4955,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.5
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
-      '@types/node': 26.6.3
+      '@types/node': 26.6.11
     optional: true
 
   shebang-command@2.0.0:
