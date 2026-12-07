@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@clerk/nextjs':
-        specifier: 7.9.22
-        version: 7.9.22(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+        specifier: 7.10.10
+        version: 7.10.10(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       '@clerk/themes':
         specifier: ^2.4.57
         version: 2.4.57(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
@@ -167,20 +167,20 @@ packages:
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
 
-  '@clerk/backend@3.26.4':
-    resolution: {integrity: sha512-zvXqCfOKhgkY7LonpE1p8tLO+XOciHKTJ9K3e3KykxuiSPwnxKeKVltJMO8xu4LPhF/joFRY/B1cPQM06/f6AQ==}
+  '@clerk/backend@3.33.1':
+    resolution: {integrity: sha512-AsLRmaNzBc3qeNY+KKEQWwK5yb+ZLDq1gZmIP/XQob/Q0wPW79c/cNROLwn5Z/TIwg4/ghaniqYgI/CjmA3rdQ==}
     engines: {node: '>=20.9.0'}
 
-  '@clerk/nextjs@7.9.22':
-    resolution: {integrity: sha512-xyD6YqJCPanzngXJNjjtvRZykLVZMkNARiIcXGIi2rzLYKJQtstQ9YcuWVCid9tguD20YhFnagp507VIphVx+Q==}
+  '@clerk/nextjs@7.10.10':
+    resolution: {integrity: sha512-pECjo+35U+gC/Ws2iV2eDShrx7sCqX49Sp3Ki7YZ+0OLLG3yKX/32SMkDPSMIMMHNKvyOP4NeJDTAE5GWfRDVw==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       next: ^15.2.8 || ^15.3.8 || ^15.4.10 || ^15.5.9 || ^15.6.0-0 || ^16.0.10 || ^16.1.0-0
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
       react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
 
-  '@clerk/react@6.18.3':
-    resolution: {integrity: sha512-WuKtyxT3zEKuEBfmzmK2DnEXw65r0meRd4//wTmhXrPwKgEHZmtBtaIFK8CAybxCM4wl4QsoCOEXXEk1ngo+yw==}
+  '@clerk/react@6.19.7':
+    resolution: {integrity: sha512-UJoh4Zf/12P+U0+CIsYBwgmOieU++gchGQWP+SZK/YhHnX+o3X5zcInED4H0oD2qsA35nAxVso4YrMfNF/7jKg==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
@@ -198,8 +198,8 @@ packages:
       react-dom:
         optional: true
 
-  '@clerk/shared@4.43.0':
-    resolution: {integrity: sha512-EtFANpM+o5pt4zeTh1ww+oYk8qg53Plofl5jA67gi1HYVxsiVvkKmfPU0BFAf54vOcTyzvpZxRvffEGTI0hsiw==}
+  '@clerk/shared@4.50.0':
+    resolution: {integrity: sha512-SdGGO4/R9HVFN9AOXDdNgt9XzsS0yCpLtcxHSaxkbPC97ORK28UmJOq3R9cK2ScqLAs0Kw8MbFy78mc9vP7oMw==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
@@ -2661,32 +2661,29 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@clerk/backend@3.26.4(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
+  '@clerk/backend@3.33.1(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@clerk/shared': 4.43.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+      '@clerk/shared': 4.50.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       standardwebhooks: 1.0.0
-      tslib: 2.8.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@clerk/nextjs@7.9.22(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
+  '@clerk/nextjs@7.10.10(next@16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0))(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@clerk/backend': 3.26.4(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
-      '@clerk/react': 6.18.3(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
-      '@clerk/shared': 4.43.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+      '@clerk/backend': 3.33.1(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+      '@clerk/react': 6.19.7(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+      '@clerk/shared': 4.50.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       next: 16.4.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.3)(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.2.4(react@19.3.0)
       server-only: 0.0.1
-      tslib: 2.8.1
 
-  '@clerk/react@6.18.3(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
+  '@clerk/react@6.19.7(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@clerk/shared': 4.43.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
+      '@clerk/shared': 4.50.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.2.4(react@19.3.0)
-      tslib: 2.8.1
 
   '@clerk/shared@3.47.7(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
     dependencies:
@@ -2700,7 +2697,7 @@ snapshots:
       react: 19.3.0
       react-dom: 19.2.4(react@19.3.0)
 
-  '@clerk/shared@4.43.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
+  '@clerk/shared@4.50.0(react-dom@19.2.4(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@tanstack/query-core': 5.105.0
       dequal: 2.0.3
