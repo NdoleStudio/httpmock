@@ -1,3 +1,21 @@
+export function connectionRows({
+  peerIp,
+  attemptedIps = [],
+  resolvedIps = [],
+}) {
+  const addresses = new Map();
+  if (peerIp) addresses.set(peerIp, "Connected to");
+  else if (attemptedIps.length)
+    addresses.set(attemptedIps.at(-1), "Last attempted");
+  for (const ip of attemptedIps) {
+    if (!addresses.has(ip)) addresses.set(ip, "Tried");
+  }
+  for (const ip of resolvedIps) {
+    if (!addresses.has(ip)) addresses.set(ip, "Resolved only");
+  }
+  return Array.from(addresses, ([ip, label]) => [label, ip]);
+}
+
 export async function readProbeResponse(response) {
   const reason =
     response.statusText ||

@@ -1,5 +1,5 @@
 import { siteKey, apiURL } from "./config.js";
-import { createSender, readProbeResponse } from "./send.mjs";
+import { connectionRows, createSender, readProbeResponse } from "./send.mjs";
 
 const $ = (id) => document.getElementById(id);
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
@@ -123,8 +123,18 @@ const send = createSender({
     $("editor").disabled = true;
     $("send").disabled = true;
     $("response").hidden = true;
+    $("connection-details").open = false;
+    $("notice").classList.remove("sr-only");
     $("notice").textContent = "Sending request…";
-    for (const id of ["summary", "pairs", "preview"]) $(id).replaceChildren();
+    for (const id of [
+      "summary",
+      "peer",
+      "addresses",
+      "pairs",
+      "preview",
+      "preview-note",
+    ])
+      $(id).replaceChildren();
     document.querySelectorAll(".error").forEach((el) => el.remove());
     document.querySelectorAll("[aria-invalid]").forEach((el) => {
       el.removeAttribute("aria-invalid");
@@ -147,7 +157,16 @@ const send = createSender({
   success(r) {
     $("response").hidden = false;
     activate($("tab-result-body"));
-    $("notice").textContent = r.error ? "" : "Response received.";
+    $("notice").classList.add("sr-only");
+    $("notice").textContent = r.error
+      ? ""
+      : `Response received. HTTP ${r.status}.`;
+    $("received").style.display = r.error ? "none" : "";
+    $("response-title").textContent = !r.error
+      ? "Response received"
+      : r.status
+        ? "Partial response"
+        : "No HTTP response";
     if (r.error)
       $("request-error").textContent = `Probe failed: ${r.error.message}`;
     $("response-details").hidden = !r.status;
@@ -159,23 +178,27 @@ const send = createSender({
       link.textContent = `HTTP ${r.status}`;
       link.className = "http-status";
       link.dataset.family = String(Math.floor(r.status / 100));
-      $("summary").append(link, " · ");
-    } else {
-      $("summary").append("HTTP status: none (no response received) · ");
+      $("summary").append(link);
     }
-    $("summary").append(
-      [
-        r.resolvedIps?.length &&
-          `Destination IPv6: ${r.resolvedIps.join(", ")}`,
-        r.attemptedIps?.length && `Tried: ${r.attemptedIps.join(", ")}`,
-        r.peerIp && `Connected to: ${r.peerIp}`,
-        `${r.elapsedMs} ms`,
-        r.truncated && "Incomplete preview",
-        r.encoding === "base64" && "Base64",
-      ]
-        .filter(Boolean)
-        .join(" · "),
-    );
+    const timing = document.createElement("span");
+    timing.textContent = `${r.elapsedMs} ms`;
+    $("summary").append(timing);
+    const rows = connectionRows(r);
+    $("connection-details").hidden = rows.length < 2;
+    for (const [i, [label, ip]] of rows.entries()) {
+      const key = document.createElement("dt");
+      key.textContent = label;
+      const address = document.createElement("dd");
+      address.textContent = ip;
+      $(i === 0 ? "peer" : "addresses").append(key, address);
+    }
+    $("preview-note").textContent = [
+      r.truncated && "Incomplete preview",
+      r.encoding === "base64" && "Base64",
+      !r.body && !r.truncated && "No response body",
+    ]
+      .filter(Boolean)
+      .join(" · ");
     $("preview").textContent = r.body || "";
     for (const h of r.headers || []) {
       const k = document.createElement("dt"),
@@ -183,6 +206,11 @@ const send = createSender({
       k.textContent = h.name;
       v.textContent = h.value;
       $("pairs").append(k, v);
+    }
+    if ($("summary").getBoundingClientRect().bottom > window.innerHeight) {
+      $(r.error ? "request-error" : "response").scrollIntoView({
+        block: "start",
+      });
     }
   },
   failure(error) {
