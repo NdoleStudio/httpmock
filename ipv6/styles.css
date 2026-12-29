@@ -50,8 +50,7 @@ h1 {
   font: 500 0.85em/1 var(--mono);
   color: var(--accent);
 }
-.intro p,
-header details p {
+header p {
   max-width: 60ch;
   color: var(--secondary);
 }
@@ -62,7 +61,10 @@ summary {
   line-height: 1.5rem;
   width: fit-content;
 }
-header details p {
+header section {
+  margin-top: 8px;
+}
+header section p {
   margin-top: 8px;
   font-size: 0.9375rem;
 }
@@ -493,6 +495,9 @@ footer a {
   h1 {
     font-size: 1.75rem;
     gap: 8px;
+  }
+  header section {
+    margin-block: 16px;
   }
   .intro p {
     font-size: 0.9375rem;
