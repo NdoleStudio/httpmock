@@ -1,6 +1,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createSender, readProbeResponse } from "../../ipv6/send.mjs";
+import {
+  createSender,
+  readProbeResponse,
+  connectionRows,
+} from "../../ipv6/send.mjs";
+
+test("only shows the peer when DNS, attempt and connection match", () => {
+  const peer = "2a01:4f8:c17:9e9c::1";
+  assert.deepEqual(
+    connectionRows({ resolvedIps: [peer], attemptedIps: [peer], peerIp: peer }),
+    [["Connected to", peer]],
+  );
+});
+
+test("labels the last attempt on failure and lists additional addresses once", () => {
+  const ips = ["2001:db8::1", "2001:db8::2", "2001:db8::3"];
+  assert.deepEqual(
+    connectionRows({ resolvedIps: ips, attemptedIps: ips.slice(0, 2) }),
+    [
+      ["Last attempted", ips[1]],
+      ["Tried", ips[0]],
+      ["Resolved only", ips[2]],
+    ],
+  );
+  assert.deepEqual(connectionRows({ resolvedIps: [ips[0]] }), [
+    ["Resolved only", ips[0]],
+  ]);
+  assert.deepEqual(connectionRows({}), []);
+});
 
 test("explains an API 405 even without an HTTP reason phrase", async () => {
   const res = new Response("Method Not Allowed", { status: 405 });

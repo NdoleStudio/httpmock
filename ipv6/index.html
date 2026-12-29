@@ -69,31 +69,47 @@
   <body>
     <main>
       <header>
-        <h1>IPv6 Tester</h1>
-        <p>
-          This is a free tool to verify if your API or website is reachable via
-          IPv6 which is becoming popular as
-          <a href="https://www.google.com/intl/en/ipv6/statistics.html"
-            >more than 50%<span aria-hidden="true">↗</span></a
+        <div class="intro">
+          <h1><span class="mark" aria-hidden="true">[::]</span> IPv6 Tester</h1>
+          <p>
+            Check if your website or API responds over IPv6 for free, even on an
+            IPv4-only connection.
+          </p>
+        </div>
+        <details>
+          <summary>How it works</summary>
+          <p>
+            This is a free tool to verify if your API or website is reachable
+            via IPv6 which is becoming popular as
+            <a href="https://www.google.com/intl/en/ipv6/statistics.html"
+              >more than 50%<span aria-hidden="true">↗</span></a
+            >
+            of Google’s users reached it over IPv6.
+          </p>
+          <p>
+            Enter your URL to send a free request from our IPv6 server. You'll
+            also be able to see your server's IPv6 address, response time, and
+            HTTP status, even if your own connection doesn’t support IPv6.
+          </p>
+        </details>
+        <div class="origin">
+          <span>Request origin</span>
+          <span class="location"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" /></svg
+            >Germany</span
           >
-          of Google’s users reached it over IPv6.
-        </p>
-        <p>
-          Enter your URL to send a free request from our IPv6 server. You'll
-          also be able to see your server's IPv6 address, response time, and
-          HTTP status, even if your own connection doesn’t support IPv6.
-        </p>
-        <p>
-          Requests to your server will come from our IPv6 addresses in the
-          <code>2a01:4f8:c17:9e9c::/64</code> range in Germany.
-        </p>
+          <code>2a01:4f8:c17:9e9c::/64</code>
+        </div>
       </header>
       <form id="request" data-clarity-mask="true" novalidate>
         <fieldset id="editor">
-          <legend>Request</legend>
+          <legend><span>Request</span></legend>
           <div class="target">
-            <label
-              >Method<select id="method">
+            <label class="method">
+              <span>Method</span
+              ><select id="method">
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
                 <option value="PUT">PUT</option>
@@ -104,7 +120,7 @@
                 <option value="QUERY">QUERY</option>
               </select></label
             >
-            <label
+            <label class="url"
               >URL<input
                 id="url"
                 type="text"
@@ -113,7 +129,12 @@
                 autocomplete="off"
                 spellcheck="false"
             /></label>
-            <button id="send" class="primary">Send</button>
+            <button id="send" class="primary">
+              Send
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </button>
           </div>
           <nav role="tablist" aria-label="Request options">
             <button type="button" data-panel="body-panel">Body</button
@@ -122,33 +143,28 @@
           </nav>
           <section id="body-panel">
             <label
-              >Request body<textarea
+              ><span class="sr-only">Request body</span
+              ><textarea
                 id="body"
                 rows="5"
                 spellcheck="false"
-                placeholder="Raw text (optional)"
+                placeholder="Request body (optional)"
               ></textarea>
             </label>
           </section>
           <section id="headers-panel" hidden>
             <div id="rows"></div>
             <button id="headers" class="header-action" type="button">
-              <span aria-hidden="true">+</span> Add header
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+              Add header
             </button>
             <template id="remove-header">
               <button type="button" class="header-action remove-header">
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
                   <path
-                    d="M2.5 4.5h11m-8 0V2.6h5v1.9m-7 0 .8 9h7.4l.8-9M6.5 7v4m3-4v4"
+                    d="M3 6h18m-12 0V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"
                   />
                 </svg>
                 Remove
@@ -171,14 +187,30 @@
         <p role="alert" id="request-error"></p>
       </form>
       <article id="response" data-clarity-mask="true" hidden>
-        <h2>Response</h2>
-        <p id="summary"></p>
+        <div class="response-heading">
+          <h2>
+            <svg id="received" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 3 3 5-6" />
+            </svg>
+            <span id="response-title">Response</span>
+          </h2>
+          <div id="summary"></div>
+        </div>
+        <dl id="peer"></dl>
+        <details id="connection-details" hidden>
+          <summary>Connection details</summary>
+          <dl id="addresses"></dl>
+        </details>
         <div id="response-details">
           <nav role="tablist" aria-label="Response details">
             <button type="button" data-panel="result-body">Body</button
             ><button type="button" data-panel="result-headers">Headers</button>
           </nav>
-          <section id="result-body"><pre id="preview"></pre></section>
+          <section id="result-body">
+            <p id="preview-note"></p>
+            <pre id="preview"></pre>
+          </section>
           <section id="result-headers" hidden><dl id="pairs"></dl></section>
         </div>
       </article>
@@ -191,17 +223,7 @@
           NdoleStudio/httpmock
         </a>
         <button id="theme-toggle" type="button" hidden>
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <g id="sun-icon">
               <circle cx="12" cy="12" r="4" />
               <path
