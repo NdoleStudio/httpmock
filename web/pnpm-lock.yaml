@@ -25,10 +25,10 @@ importers:
         version: 11.10.0
       '@primer/react':
         specifier: ^38.50.0
-        version: 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
+        version: 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
       '@primer/styled-react':
         specifier: ^1.0.8
-        version: 1.0.8(@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1))
+        version: 1.0.8(@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1))
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
@@ -64,23 +64,23 @@ importers:
         version: 11.0.1(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
       sonner:
         specifier: ^2.0.8
-        version: 2.0.8(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 2.0.8(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
       styled-components:
         specifier: ^6.7.0
         version: 6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
       zustand:
         specifier: ^5.0.16
-        version: 5.0.16(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
+        version: 5.0.16(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
       '@types/react':
-        specifier: ^19.3.3
-        version: 19.3.3
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19.2.3
-        version: 19.2.3(@types/react@19.3.3)
+        version: 19.2.3(@types/react@19.3.4)
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(supports-color@7.2.0)
@@ -830,8 +830,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.2.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/styled-system@5.1.25':
     resolution: {integrity: sha512-B1oyjE4oeAbVnkigcB0WqU2gPFuTwLV/KkLa/uJZWFB9JWVKq1Fs0QwodZXZ9Sq6cb9ngY4kDqRY/dictIchjA==}
@@ -3205,7 +3205,7 @@ snapshots:
 
   '@primer/primitives@11.10.0': {}
 
-  '@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)':
+  '@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)':
     dependencies:
       '@github/mini-throttle': 2.1.1
       '@github/relative-time-element': 5.5.0
@@ -3227,12 +3227,12 @@ snapshots:
       react-dom: 19.2.4(react@19.3.1)
       react-is: 18.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.2.3(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.2.3(@types/react@19.3.4)
 
-  '@primer/styled-react@1.0.8(@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1))':
+  '@primer/styled-react@1.0.8(@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@primer/react': 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
+      '@primer/react': 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
       '@styled-system/css': 5.1.5
       '@styled-system/props': 5.1.5
       '@styled-system/theme-get': 5.1.2
@@ -3248,8 +3248,8 @@ snapshots:
       styled-components: 6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
       styled-system: 5.1.5
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.2.3(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.2.3(@types/react@19.3.4)
 
   '@rtsao/scc@1.1.0': {}
 
@@ -3341,11 +3341,11 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.2.3(@types/react@19.3.3)':
+  '@types/react-dom@19.2.3(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.3
 
@@ -5147,12 +5147,12 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
-  sonner@2.0.8(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react@19.3.1):
+  sonner@2.0.8(@types/react@19.3.4)(react-dom@19.2.4(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.2.4(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   source-map-js@1.2.2: {}
 
@@ -5496,8 +5496,8 @@ snapshots:
 
   zod@4.3.6: {}
 
-  zustand@5.0.16(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)):
+  zustand@5.0.16(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)):
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       react: 19.3.1
       use-sync-external-store: 1.6.0(react@19.3.1)
