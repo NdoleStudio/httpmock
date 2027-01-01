@@ -16,13 +16,13 @@ importers:
         version: 2.4.57(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
       '@primer/css':
         specifier: ^22.3.3
-        version: 22.3.3(@primer/primitives@11.10.0)
+        version: 22.3.3(@primer/primitives@11.10.1)
       '@primer/octicons-react':
         specifier: ^19.44.0
         version: 19.44.0(react@19.3.1)
       '@primer/primitives':
-        specifier: ^11.10.0
-        version: 11.10.0
+        specifier: ^11.10.1
+        version: 11.10.1
       '@primer/react':
         specifier: ^38.50.0
         version: 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
@@ -700,8 +700,8 @@ packages:
     peerDependencies:
       react: '>=16.3'
 
-  '@primer/primitives@11.10.0':
-    resolution: {integrity: sha512-ihZxIst4Izry284StKFjpbYvX6R/IBFTLu+qiuAmR93PsKF2hdjoabhSYwKI8iCxOUx94jVP55bI3NoY7STjYQ==}
+  '@primer/primitives@11.10.1':
+    resolution: {integrity: sha512-JY18zbxWucJx0xbUlVjYl1fER2jRadMhZPkbHada2fbNicnjdkEWtuoilIPbEYE7qFc+kqWpO8mGoYPyexVbvw==}
 
   '@primer/react@38.50.0':
     resolution: {integrity: sha512-KYcEFXFt8HGJOjh4cSnHMXxbO0G+4cD89iMWKHTcAQOU3v1xL88TRNOH6lyLudQCtBkAoMdI9nzFv8ymCda63A==}
@@ -3191,9 +3191,9 @@ snapshots:
 
   '@primer/behaviors@1.10.3': {}
 
-  '@primer/css@22.3.3(@primer/primitives@11.10.0)':
+  '@primer/css@22.3.3(@primer/primitives@11.10.1)':
     dependencies:
-      '@primer/primitives': 11.10.0
+      '@primer/primitives': 11.10.1
 
   '@primer/live-region-element@0.8.1':
     dependencies:
@@ -3203,7 +3203,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@primer/primitives@11.10.0': {}
+  '@primer/primitives@11.10.1': {}
 
   '@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)':
     dependencies:
@@ -3214,7 +3214,7 @@ snapshots:
       '@primer/behaviors': 1.10.3
       '@primer/live-region-element': 0.8.1
       '@primer/octicons-react': 19.44.0(react@19.3.1)
-      '@primer/primitives': 11.10.0
+      '@primer/primitives': 11.10.1
       '@tanstack/react-virtual': 3.13.19(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       color2k: 2.0.3
