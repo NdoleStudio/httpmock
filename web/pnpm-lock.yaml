@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@clerk/nextjs':
         specifier: 7.15.3
-        version: 7.15.3(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.2.4(react@19.3.1))(react@19.3.1))(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 7.15.3(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/themes':
         specifier: ^2.4.57
-        version: 2.4.57(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 2.4.57(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@primer/css':
         specifier: ^22.3.3
         version: 22.3.3(@primer/primitives@11.10.0)
@@ -25,10 +25,10 @@ importers:
         version: 11.10.0
       '@primer/react':
         specifier: ^38.50.0
-        version: 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
+        version: 38.50.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
       '@primer/styled-react':
         specifier: ^1.0.8
-        version: 1.0.8(@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1))
+        version: 1.0.8(@primer/react@38.50.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
@@ -43,7 +43,7 @@ importers:
         version: 4.4.0
       next:
         specifier: 16.5.3
-        version: 16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -57,17 +57,17 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1(chart.js@4.6.4)(react@19.3.1)
       react-dom:
-        specifier: 19.2.4
-        version: 19.2.4(react@19.3.1)
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
       react-intersection-observer:
         specifier: ^11.0.1
-        version: 11.0.1(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 11.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       sonner:
         specifier: ^2.0.8
-        version: 2.0.8(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       styled-components:
         specifier: ^6.7.0
-        version: 6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+        version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       zustand:
         specifier: ^5.0.16
         version: 5.0.16(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
@@ -79,8 +79,8 @@ importers:
         specifier: ^19.3.3
         version: 19.3.3
       '@types/react-dom':
-        specifier: ^19.2.3
-        version: 19.2.3(@types/react@19.3.3)
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       eslint:
         specifier: ^9.39.2
         version: 9.39.2(supports-color@7.2.0)
@@ -825,10 +825,10 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@types/react-dom@19.2.3':
-    resolution: {integrity: sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==}
+  '@types/react-dom@19.3.0':
+    resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
-      '@types/react': ^19.2.0
+      '@types/react': ^19.3.0
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
@@ -2253,10 +2253,10 @@ packages:
       chart.js: ^4.1.1
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  react-dom@19.2.4:
-    resolution: {integrity: sha512-AXJdLo8kgMbimY95O2aKQqsz2iWi9jMgKJhRBAxECE4IFxfcazB2LmzloIoibJI3C12IlY20+KFaLv+71bUJeQ==}
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
-      react: ^19.2.4
+      react: ^19.3.1
 
   react-intersection-observer@11.0.1:
     resolution: {integrity: sha512-BIZ1M40GPSKDIT1MJbXK7SB0BwBaTKr84QfZCs5asKer7YMOYLzMi+RI1F4VStbZLGHoosJmd+aOQDDipUV1gA==}
@@ -2320,8 +2320,8 @@ packages:
     resolution: {integrity: sha512-x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw==}
     engines: {node: '>= 0.4'}
 
-  scheduler@0.27.0:
-    resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
+  scheduler@0.28.0:
+    resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
   semver@6.3.1:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
@@ -2748,40 +2748,40 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@clerk/backend@3.41.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/backend@3.41.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 4.55.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       standardwebhooks: 1.0.0
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@clerk/mosaic@0.24.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/mosaic@0.24.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 4.55.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
-      '@floating-ui/react': 0.27.20(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/nextjs@7.15.3(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.2.4(react@19.3.1))(react@19.3.1))(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/nextjs@7.15.3(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/backend': 3.41.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
-      '@clerk/mosaic': 0.24.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
-      '@clerk/react': 6.22.4(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
-      '@clerk/shared': 4.55.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
-      next: 16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@clerk/backend': 3.41.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/mosaic': 0.24.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/react': 6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
       server-only: 0.0.1
 
-  '@clerk/react@6.22.4(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/mosaic': 0.24.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
-      '@clerk/shared': 4.55.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@clerk/mosaic': 0.24.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/shared@3.47.7(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/shared@3.47.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       csstype: 3.1.3
       dequal: 2.0.3
@@ -2791,9 +2791,9 @@ snapshots:
       swr: 2.3.4(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/shared@4.55.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/shared@4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.105.0
       dequal: 2.0.3
@@ -2801,11 +2801,11 @@ snapshots:
       js-cookie: 3.0.8
     optionalDependencies:
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/themes@2.4.57(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@clerk/themes@2.4.57(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 3.47.7(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 3.47.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tslib: 2.8.1
     transitivePeerDependencies:
       - react
@@ -2914,18 +2914,18 @@ snapshots:
       '@floating-ui/core': 1.8.1
       '@floating-ui/utils': 0.2.13
 
-  '@floating-ui/react-dom@2.1.10(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@floating-ui/react-dom@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/dom': 1.8.1
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@floating-ui/react@0.27.20(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@floating-ui/react@0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.10(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/utils': 0.2.13
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
       tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.13': {}
@@ -3205,7 +3205,7 @@ snapshots:
 
   '@primer/primitives@11.10.0': {}
 
-  '@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)':
+  '@primer/react@38.50.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)':
     dependencies:
       '@github/mini-throttle': 2.1.1
       '@github/relative-time-element': 5.5.0
@@ -3215,7 +3215,7 @@ snapshots:
       '@primer/live-region-element': 0.8.1
       '@primer/octicons-react': 19.44.0(react@19.3.1)
       '@primer/primitives': 11.10.0
-      '@tanstack/react-virtual': 3.13.19(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.13.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       color2k: 2.0.3
       deepmerge: 4.3.1
@@ -3224,15 +3224,15 @@ snapshots:
       lodash.isempty: 4.4.0
       lodash.isobject: 3.0.2
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
       react-is: 18.3.1
     optionalDependencies:
       '@types/react': 19.3.3
-      '@types/react-dom': 19.2.3(@types/react@19.3.3)
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@primer/styled-react@1.0.8(@primer/react@38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1))':
+  '@primer/styled-react@1.0.8(@primer/react@38.50.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@primer/react': 38.50.0(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
+      '@primer/react': 38.50.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)
       '@styled-system/css': 5.1.5
       '@styled-system/props': 5.1.5
       '@styled-system/theme-get': 5.1.2
@@ -3243,13 +3243,13 @@ snapshots:
       deepmerge: 4.3.1
       focus-visible: 5.2.1
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
       react-is: 18.3.1
-      styled-components: 6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1)
+      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       styled-system: 5.1.5
     optionalDependencies:
       '@types/react': 19.3.3
-      '@types/react-dom': 19.2.3(@types/react@19.3.3)
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
   '@rtsao/scc@1.1.0': {}
 
@@ -3318,11 +3318,11 @@ snapshots:
 
   '@tanstack/query-core@5.105.0': {}
 
-  '@tanstack/react-virtual@3.13.19(react-dom@19.2.4(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.13.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/virtual-core': 3.13.19
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
   '@tanstack/virtual-core@3.13.19': {}
 
@@ -3341,7 +3341,7 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.2.3(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
       '@types/react': 19.3.3
 
@@ -4821,7 +4821,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.2.4(react@19.3.1))(react@19.3.1):
+  next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -4830,7 +4830,7 @@ snapshots:
       caniuse-lite: 1.0.30001816
       postcss: 8.5.23
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
       styled-jsx: 5.1.6(@babel/core@7.29.7(supports-color@7.2.0))(react@19.3.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.3
@@ -4968,16 +4968,16 @@ snapshots:
       chart.js: 4.6.4
       react: 19.3.1
 
-  react-dom@19.2.4(react@19.3.1):
+  react-dom@19.3.1(react@19.3.1):
     dependencies:
       react: 19.3.1
-      scheduler: 0.27.0
+      scheduler: 0.28.0
 
-  react-intersection-observer@11.0.1(react-dom@19.2.4(react@19.3.1))(react@19.3.1):
+  react-intersection-observer@11.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
   react-is@16.13.1: {}
 
@@ -5046,7 +5046,7 @@ snapshots:
       es-errors: 1.3.0
       is-regex: 1.2.1
 
-  scheduler@0.27.0: {}
+  scheduler@0.28.0: {}
 
   semver@6.3.1: {}
 
@@ -5147,10 +5147,10 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
-  sonner@2.0.8(@types/react@19.3.3)(react-dom@19.2.4(react@19.3.1))(react@19.3.1):
+  sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
@@ -5224,7 +5224,7 @@ snapshots:
 
   strip-json-comments@3.1.1: {}
 
-  styled-components@6.7.0(react-dom@19.2.4(react@19.3.1))(react@19.3.1):
+  styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@emotion/is-prop-valid': 1.4.0
       '@types/stylis': 4.2.7
@@ -5233,7 +5233,7 @@ snapshots:
       react: 19.3.1
       stylis: 4.3.6
     optionalDependencies:
-      react-dom: 19.2.4(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
 
   styled-jsx@5.1.6(@babel/core@7.29.7(supports-color@7.2.0))(react@19.3.1):
     dependencies:
