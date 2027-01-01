@@ -17,7 +17,7 @@
     "@primer/primitives": "^11.10.0",
     "@primer/react": "^38.50.0",
     "@primer/styled-react": "^1.0.8",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "chart.js": "^4.6.4",
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.4.0",
