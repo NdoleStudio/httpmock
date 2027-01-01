@@ -12,33 +12,33 @@
   "dependencies": {
     "@clerk/nextjs": "7.15.3",
     "@clerk/themes": "^2.4.57",
-    "@primer/css": "^22.3.3",
+    "@primer/css": "^22.3.5",
     "@primer/octicons-react": "^19.44.0",
-    "@primer/primitives": "^11.10.0",
+    "@primer/primitives": "^11.10.1",
     "@primer/react": "^38.50.0",
     "@primer/styled-react": "^1.0.8",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "chart.js": "^4.6.4",
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.4.0",
     "next": "16.5.3",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.3",
     "pusher-js": "^8.6.0",
     "react": "19.3.1",
-    "react-chartjs-2": "^5.3.1",
-    "react-dom": "19.2.4",
+    "react-chartjs-2": "^6.0.2",
+    "react-dom": "19.3.1",
     "react-intersection-observer": "^11.0.1",
     "sonner": "^2.0.8",
     "styled-components": "^6.7.0",
-    "zustand": "^5.0.16"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.2",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "eslint-plugin-primer-react": "^9.4.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
